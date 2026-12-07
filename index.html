@@ -60,9 +60,13 @@
             </button>
 
             <div class="language-wrapper">
-                <button class="language-btn" id="languageToggle">
+                <button class="language-btn" id="languageToggle" aria-label="Select language" aria-expanded="false">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
+                    </svg>
                     <span id="currentLanguage">EN</span>
-                    <span>⌄</span>
+                    <span class="language-arrow">⌄</span>
                 </button>
 
                 <div class="language-menu" id="languageMenu">
