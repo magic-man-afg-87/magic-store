@@ -1013,3 +1013,72 @@ input:focus-visible {
 outline: 2px solid var(--primary);
 outline-offset: 3px;
 }
+
+/* =========================
+   FIXED HEADER
+========================= */
+
+.header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Space for fixed header */
+body {
+    padding-top: 72px;
+}
+
+/* Anchor section positioning */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+/* =========================
+   HEADER LAYOUT
+========================= */
+
+.header-inner {
+    width: min(1160px, calc(100% - 40px));
+    margin-inline: auto;
+    min-height: 72px;
+}
+
+/* =========================
+   MOBILE HEADER
+========================= */
+
+@media (max-width: 650px) {
+
+    body {
+        padding-top: 62px;
+        padding-bottom: 68px;
+    }
+
+    .header-inner {
+        width: calc(100% - 28px);
+        min-height: 62px;
+    }
+
+    .mobile-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+        background: var(--surface);
+    }
+
+    .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+    }
+}
