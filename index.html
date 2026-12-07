@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#F5F7FA">
+    <meta name="description" content="Discover apps and games with Magic Store.">
+
+    <title>Magic Store - Discover Your Digital World</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-inner">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">M</span>
+                <span>Magic<span class="brand-highlight">Store</span></span>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" data-i18n="nav.home">Home</a>
+                <a href="categories.html" data-i18n="nav.categories">Categories</a>
+                <a href="search.html" data-i18n="nav.explore">Explore</a>
+                <a href="about.html" data-i18n="nav.about">About</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button class="icon-btn" id="themeToggle" aria-label="Change theme">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+                    </svg>
+                </button>
+
+                <div class="language-wrapper">
+                    <button class="language-btn" id="languageToggle">
+                        <span id="currentLanguage">EN</span>
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="language-menu" id="languageMenu">
+                        <button data-lang="en">English</button>
+                        <button data-lang="fa">فارسی</button>
+                        <button data-lang="ar">العربية</button>
+                        <button data-lang="de">Deutsch</button>
+                    </div>
+                </div>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <a href="categories.html" data-i18n="nav.categories">Categories</a>
+            <a href="search.html" data-i18n="nav.explore">Explore</a>
+            <a href="about.html" data-i18n="nav.about">About</a>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero container">
+
+            <div class="hero-content">
+
+                <span class="eyebrow" data-i18n="hero.eyebrow">
+                    YOUR DIGITAL DESTINATION
+                </span>
+
+                <h1 data-i18n="hero.title">
+                    Discover a World of Amazing Apps
+                </h1>
+
+                <p data-i18n="hero.description">
+                    Explore the best applications and games, all in one place.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="categories.html" class="btn-primary" data-i18n="hero.button">
+                        Explore Apps
+                    </a>
+
+                    <a href="#popular" class="btn-secondary" data-i18n="hero.secondary">
+                        Discover More
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card card-one">
+                    <div class="mock-icon icon-blue">✦</div>
+                    <div class="mock-lines">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="hero-card card-two">
+                    <div class="mock-icon icon-teal">✧</div>
+                    <div class="mock-lines">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="hero-circle"></div>
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <section class="container search-section">
+
+            <form class="search-box" id="searchForm">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m16 16 5 5"/>
+                </svg>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search apps and games..."
+                    data-i18n-placeholder="search.placeholder"
+                >
+
+                <button type="submit" data-i18n="search.button">
+                    Search
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="section container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label" data-i18n="categories.label">EXPLORE</span>
+                    <h2 data-i18n="categories.title">Categories</h2>
+                </div>
+
+                <a href="categories.html" class="view-all" data-i18n="common.viewAll">
+                    View all →
+                </a>
+            </div>
+
+            <div class="category-grid" id="categoryGrid">
+
+                <a href="categories.html?type=games" class="category-card">
+                    <span class="category-icon teal">🎮</span>
+                    <span data-i18n="categories.games">Games</span>
+                </a>
+
+                <a href="categories.html?type=tools" class="category-card">
+                    <span class="category-icon blue">⚙</span>
+                    <span data-i18n="categories.tools">Tools</span>
+                </a>
+
+                <a href="categories.html?type=social" class="category-card">
+                    <span class="category-icon pink">✉</span>
+                    <span data-i18n="categories.social">Social</span>
+                </a>
+
+                <a href="categories.html?type=productivity" class="category-card">
+                    <span class="category-icon orange">▤</span>
+                    <span data-i18n="categories.productivity">Productivity</span>
+                </a>
+
+                <a href="categories.html?type=entertainment" class="category-card">
+                    <span class="category-icon purple">♫</span>
+                    <span data-i18n="categories.entertainment">Entertainment</span>
+                </a>
+
+                <a href="categories.html?type=education" class="category-card">
+                    <span class="category-icon green">✎</span>
+                    <span data-i18n="categories.education">Education</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- POPULAR APPS -->
+        <section class="section container" id="popular">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label" data-i18n="popular.label">TRENDING NOW</span>
+                    <h2 data-i18n="popular.title">Popular Apps</h2>
+                </div>
+
+                <a href="search.html?sort=popular" class="view-all" data-i18n="common.viewAll">
+                    View all →
+                </a>
+            </div>
+
+            <div class="app-grid" id="popularApps">
+
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- POPULAR GAMES -->
+        <section class="section container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label" data-i18n="games.label">GAME ZONE</span>
+                    <h2 data-i18n="games.title">Popular Games</h2>
+                </div>
+
+                <a href="categories.html?type=games" class="view-all" data-i18n="common.viewAll">
+                    View all →
+                </a>
+            </div>
+
+            <div class="app-grid" id="popularGames">
+
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LATEST -->
+        <section class="section container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label" data-i18n="latest.label">JUST ARRIVED</span>
+                    <h2 data-i18n="latest.title">Recently Added</h2>
+                </div>
+
+                <a href="search.html?sort=latest" class="view-all" data-i18n="common.viewAll">
+                    View all →
+                </a>
+            </div>
+
+            <div class="app-grid" id="latestApps">
+
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+
+            <div>
+                <a href="index.html" class="brand footer-brand">
+                    <span class="brand-icon">M</span>
+                    <span>Magic<span class="brand-highlight">Store</span></span>
+                </a>
+
+                <p data-i18n="footer.description">
+                    Discover your digital world.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="about.html" data-i18n="nav.about">About</a>
+                <a href="#" data-i18n="footer.privacy">Privacy</a>
+                <a href="#" data-i18n="footer.contact">Contact</a>
+            </div>
+
+            <div class="copyright">
+                © 2026 Magic Store
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- MOBILE NAV -->
+    <nav class="mobile-bottom-nav">
+
+        <a href="index.html" class="active">
+            <span>⌂</span>
+            <small data-i18n="nav.home">Home</small>
+        </a>
+
+        <a href="categories.html">
+            <span>▦</span>
+            <small data-i18n="nav.categories">Categories</small>
+        </a>
+
+        <a href="search.html">
+            <span>⌕</span>
+            <small data-i18n="nav.explore">Explore</small>
+        </a>
+
+        <a href="about.html">
+            <span>◎</span>
+            <small data-i18n="nav.about">About</small>
+        </a>
+
+    </nav>
+
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
