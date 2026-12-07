@@ -1082,3 +1082,270 @@ section[id] {
         z-index: 999;
     }
 }
+
+/* =================================
+   MAGIC STORE - FINAL FIXES
+================================= */
+
+/* FIXED HEADER */
+
+.header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+body {
+    padding-top: 72px;
+}
+
+.header-inner {
+    width: min(1160px, calc(100% - 40px));
+    margin-inline: auto;
+    min-height: 72px;
+}
+
+/* HEADER BUTTON BORDERS */
+
+.icon-btn,
+.language-btn,
+.menu-toggle {
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    transition: none;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+}
+
+.language-btn {
+    height: 40px;
+    min-width: 82px;
+    padding: 0 11px;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.language-icon {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    flex-shrink: 0;
+}
+
+.language-arrow {
+    font-size: 15px;
+}
+
+/* LANGUAGE MENU */
+
+.language-menu {
+    z-index: 1100;
+    min-width: 150px;
+}
+
+.language-menu button {
+    min-height: 40px;
+    white-space: nowrap;
+}
+
+/* HEADER SPACING */
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.desktop-nav {
+    flex: 1;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 10px 14px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    z-index: 1001;
+}
+
+.mobile-menu.show {
+    display: flex !important;
+    flex-direction: column;
+}
+
+.mobile-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    width: 100%;
+    padding: 0 16px;
+    border-radius: 500px;
+    font-size: 14px;
+}
+
+/* HERO ANIMATION */
+
+.hero-visual {
+    display: block;
+}
+
+@media (max-width: 650px) {
+
+    body {
+        padding-top: 62px;
+        padding-bottom: 75px;
+    }
+
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .header-inner {
+        width: calc(100% - 24px);
+        min-height: 62px;
+        gap: 8px;
+    }
+
+    .brand {
+        font-size: 17px;
+        gap: 6px;
+    }
+
+    .brand-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .icon-btn,
+    .menu-toggle {
+        width: 37px;
+        height: 37px;
+    }
+
+    .language-btn {
+        min-width: 76px;
+        height: 37px;
+        padding: 0 8px;
+        gap: 6px;
+    }
+
+    .language-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .mobile-menu {
+        top: 100%;
+    }
+
+    /* SHOW HERO ANIMATION ON MOBILE */
+
+    .hero {
+        padding: 25px 20px 10px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-visual {
+        display: block !important;
+        width: 100%;
+        max-width: 280px;
+        height: 175px;
+        margin: 12px auto 0;
+        transform: scale(.85);
+        transform-origin: center top;
+    }
+
+    .hero-circle {
+        width: 150px;
+        height: 150px;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .card-one {
+        top: 5px;
+        left: 10px;
+    }
+
+    .card-two {
+        bottom: 0;
+        right: 5px;
+    }
+
+    [dir="rtl"] .card-one {
+        left: auto;
+        right: 10px;
+    }
+
+    [dir="rtl"] .card-two {
+        right: auto;
+        left: 5px;
+    }
+
+    .mobile-bottom-nav {
+        z-index: 999;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    .header-inner {
+        width: calc(100% - 18px);
+        gap: 5px;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .header-actions {
+        gap: 4px;
+    }
+
+    .language-btn {
+        min-width: 70px;
+    }
+
+    .hero-visual {
+        transform: scale(.75);
+        margin-bottom: -20px;
+    }
+}
