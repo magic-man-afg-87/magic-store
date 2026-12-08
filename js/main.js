@@ -1485,118 +1485,61 @@
     ================================= */
 
     async function loadAccount() {
+    const loggedOut = document.getElementById("loggedOut");
+    const loggedIn = document.getElementById("loggedIn");
 
-        const loggedOut = $("#loggedOut");
+    if (!loggedOut || !loggedIn) return;
 
-        const loggedIn = $("#loggedIn");
+    const token = MagicAPI.getToken();
 
+    // اگر توکن وجود ندارد
+    if (!token) {
+        loggedOut.classList.remove("hidden");
+        loggedIn.classList.add("hidden");
+        return;
+    }
 
-        if (!loggedOut || !loggedIn) return;
+    try {
+        // دریافت اطلاعات حساب از API
+        const data = await MagicAPI.me();
+        const user = data.user || data.data?.user || data.data;
 
-
-        const token = MagicAPI.getToken();
-
-
-        if (!token) {
-
-            loggedOut.classList.remove("hidden");
-
-            loggedIn.classList.add("hidden");
-
-            return;
-
+        if (!user) {
+            throw new Error("User data not found");
         }
 
+        // نمایش اطلاعات کاربر
+        document.getElementById("accountName").textContent =
+            user.full_name || user.name || "کاربر";
 
-        try {
+        document.getElementById("accountEmail").textContent =
+            user.email || "";
 
-            const data = await MagicAPI.me();
+        document.getElementById("accountId").textContent =
+            user.id || "-";
 
-            const user = data.user;
+        document.getElementById("accountRole").textContent =
+            user.role || "User";
 
+        document.getElementById("accountAvatar").textContent =
+            (user.full_name || user.name || "M").charAt(0).toUpperCase();
 
-            if (!user) {
-                throw new Error("User not found");
-            }
+        // نمایش کارت پروفایل
+        loggedOut.classList.add("hidden");
+        loggedIn.classList.remove("hidden");
 
+    } catch (error) {
+        console.error("Account error:", error);
 
-            const name = $("#accountName");
-
-            const email = $("#accountEmail");
-
-            const id = $("#accountId");
-
-            const role = $("#accountRole");
-
-            const avatar = $("#accountAvatar");
-
-
-            if (name) {
-                name.textContent = user.full_name || "User";
-            }
-
-            if (email) {
-                email.textContent = user.email || "";
-            }
-
-            if (id) {
-                id.textContent = user.id || "-";
-            }
-
-            if (role) {
-                role.textContent = user.role || "user";
-            }
-
-
-            if (avatar) {
-
-                if (user.avatar_url) {
-
-                    avatar.innerHTML = `
-                        <img
-                            src="${escapeHTML(user.avatar_url)}"
-                            alt=""
-                            style="
-                                width:100%;
-                                height:100%;
-                                object-fit:cover;
-                                border-radius:inherit;
-                            "
-                        >
-                    `;
-
-                } else {
-
-                    avatar.textContent =
-                        (user.full_name || "M").charAt(0);
-
-                }
-
-            }
-
-
-            loggedOut.classList.add("hidden");
-
-            loggedIn.classList.remove("hidden");
-
-
-        } catch (error) {
-
-            console.error(
-                "Account API:",
-                error
-            );
-
-
+        // فقط در صورت نامعتبر بودن نشست، توکن حذف شود
+        if (error.status === 401 || error.status === 403) {
             MagicAPI.removeToken();
 
             loggedIn.classList.add("hidden");
-
             loggedOut.classList.remove("hidden");
-
         }
-
     }
+}
 
 
     /* =================================
@@ -1604,42 +1547,31 @@
     ================================= */
 
     function initializeLogout() {
+    const button = document.getElementById("logoutButton");
 
-        const button = $("#logoutButton");
+    if (!button) return;
 
-        if (!button) return;
+    button.addEventListener("click", async function () {
 
+        button.disabled = true;
 
-        button.addEventListener("click", async function () {
+        try {
+            await MagicAPI.logout();
+        } catch (error) {
+            console.error("Logout error:", error);
+        }
 
-            button.disabled = true;
+        // پاک کردن نشست محلی
+        MagicAPI.removeToken();
 
+        // بازگشت به کارت خوشامدگویی
+        await loadAccount();
 
-            try {
+        showToast("با موفقیت از حساب خارج شدی.");
 
-                await MagicAPI.logout();
-
-            } catch (error) {
-
-                console.error(
-                    "Logout:",
-                    error
-                );
-
-                MagicAPI.removeToken();
-
-            }
-
-
-            await loadAccount();
-
-            showToast("با موفقیت از حساب خارج شدی.");
-
-            button.disabled = false;
-
-        });
-
-    }
+        button.disabled = false;
+    });
+}
 
 
     /* =================================
@@ -1662,8 +1594,8 @@
 
         initializeSearch();
 
-        initializeLogout();
-
+        loadAccount();
+       initializeLogout();
 
         // دریافت هم‌زمان اطلاعات از سرور
         await Promise.all([
