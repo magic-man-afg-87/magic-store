@@ -2,4 +2,12 @@
     <loc>https://magic--store.pages.dev/</loc>
 </url>
 
+<url>
+    <loc>https://magic--store.pages.dev/login.html</loc>
+</url>
+
+<url>
+    <loc>https://magic--store.pages.dev/register.html</loc>
+</url>
+
 </urlset>
