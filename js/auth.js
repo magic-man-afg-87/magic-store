@@ -1,3 +1,8 @@
+/* =====================================
+   MAGIC STORE AUTH
+   Version 2.1
+===================================== */
+
 (function () {
 
     "use strict";
@@ -162,21 +167,37 @@
 
     };
 
-    if (!translations[language]) language = "en";
+
+    if (!translations[language]) {
+        language = "en";
+    }
+
 
     var t = function (key) {
         return translations[language][key] || key;
     };
+
+
+    /* =====================================
+       MESSAGE
+    ===================================== */
 
     function showMessage(element, message, type) {
 
         if (!element) return;
 
         element.textContent = message;
+
         element.className =
             (isRegister ? "register-message" : "login-message") +
             " show " + type;
+
     }
+
+
+    /* =====================================
+       LANGUAGE
+    ===================================== */
 
     function setLanguage(lang) {
 
@@ -205,12 +226,17 @@
 
         });
 
+
         function placeholder(id, key) {
 
             var el = document.getElementById(id);
 
-            if (el) el.placeholder = t(key);
+            if (el) {
+                el.placeholder = t(key);
+            }
+
         }
+
 
         if (isRegister) {
 
@@ -226,15 +252,16 @@
 
         }
 
+
         document.title = isRegister
             ? t("create") + " | Magic Store"
             : t("signIn") + " | Magic Store";
+
 
         updateStrength();
 
     }
 
-    /* LANGUAGE */
 
     var languageToggle = document.getElementById(
         isRegister
@@ -248,11 +275,13 @@
             : "authLanguageMenu"
     );
 
+
     if (languageToggle && languageMenu) {
 
         languageToggle.addEventListener("click", function () {
             languageMenu.classList.toggle("show");
         });
+
 
         document.querySelectorAll("[data-lang]").forEach(function (button) {
 
@@ -266,26 +295,33 @@
 
         });
 
+
         document.addEventListener("click", function (event) {
 
             if (
                 !languageToggle.contains(event.target) &&
                 !languageMenu.contains(event.target)
             ) {
+
                 languageMenu.classList.remove("show");
+
             }
 
         });
 
     }
 
-    /* THEME */
+
+    /* =====================================
+       THEME
+    ===================================== */
 
     var themeToggle = document.getElementById(
         isRegister
             ? "registerThemeToggle"
             : "authThemeToggle"
     );
+
 
     function setTheme(theme) {
 
@@ -296,18 +332,25 @@
 
         localStorage.setItem("magic-theme", theme);
 
+
         var meta = document.querySelector(
             'meta[name="theme-color"]'
         );
 
         if (meta) {
+
             meta.content =
                 theme === "dark" ? "#101817" : "#f5f6fa";
+
         }
 
     }
 
-    setTheme(localStorage.getItem("magic-theme") || "light");
+
+    setTheme(
+        localStorage.getItem("magic-theme") || "light"
+    );
+
 
     if (themeToggle) {
 
@@ -316,13 +359,18 @@
             var current =
                 document.documentElement.getAttribute("data-theme");
 
-            setTheme(current === "dark" ? "light" : "dark");
+            setTheme(
+                current === "dark" ? "light" : "dark"
+            );
 
         });
 
     }
 
-    /* PASSWORD VISIBILITY */
+
+    /* =====================================
+       PASSWORD VISIBILITY
+    ===================================== */
 
     document.querySelectorAll(
         ".register-password-toggle, #togglePassword"
@@ -330,21 +378,26 @@
 
         button.addEventListener("click", function () {
 
-            var target = button.getAttribute("data-target") ||
-                "password";
+            var target =
+                button.getAttribute("data-target") || "password";
 
             var input = document.getElementById(target);
 
             if (input) {
+
                 input.type =
                     input.type === "password" ? "text" : "password";
+
             }
 
         });
 
     });
 
-    /* PASSWORD STRENGTH */
+
+    /* =====================================
+       PASSWORD STRENGTH
+    ===================================== */
 
     var passwordInput = document.getElementById(
         "registerPassword"
@@ -354,9 +407,12 @@
 
     var strengthText = document.getElementById("strengthText");
 
+
     function updateStrength() {
 
-        if (!passwordInput || !strengthBar || !strengthText) return;
+        if (!passwordInput || !strengthBar || !strengthText) {
+            return;
+        }
 
         var password = passwordInput.value;
 
@@ -367,8 +423,10 @@
         if (/[0-9]/.test(password)) score++;
         if (/[^A-Za-z0-9]/.test(password)) score++;
 
+
         strengthBar.style.width =
             ["0%", "25%", "50%", "75%", "100%"][score];
+
 
         strengthText.textContent =
             password.length === 0
@@ -381,33 +439,66 @@
 
     }
 
+
     if (passwordInput) {
-        passwordInput.addEventListener("input", updateStrength);
+
+        passwordInput.addEventListener(
+            "input",
+            updateStrength
+        );
+
     }
 
-    /* SESSION CHECK */
+
+    /* =====================================
+       SESSION CHECK
+    ===================================== */
 
     async function checkSession() {
 
-        if (!window.MagicAPI.getToken()) return;
+        var token = window.MagicAPI.getToken();
+
+        // توکنی وجود ندارد؛ کاربر می‌تواند وارد شود
+        if (!token) return;
+
 
         try {
 
+            // بررسی اعتبار نشست در سرور
             await window.MagicAPI.getMe();
 
+            // نشست معتبر است؛ ورود دوباره لازم نیست
             window.location.replace("index.html");
+
 
         } catch (error) {
 
-            window.MagicAPI.clearToken();
+            console.error("Session check:", error);
+
+
+            // فقط نشست نامعتبر پاک شود
+            if (
+                error.status === 401 ||
+                error.status === 403
+            ) {
+
+                window.MagicAPI.removeToken();
+
+            }
+
+            // خطای اینترنت یا سرور توکن را پاک نمی‌کند
 
         }
 
     }
 
+
     checkSession();
 
-    /* REGISTER */
+
+    /* =====================================
+       REGISTER
+    ===================================== */
 
     if (isRegister) {
 
@@ -415,9 +506,11 @@
 
         var message = document.getElementById("registerMessage");
 
+
         form.addEventListener("submit", async function (event) {
 
             event.preventDefault();
+
 
             var name =
                 document.getElementById("fullName").value.trim();
@@ -433,25 +526,42 @@
             var terms =
                 document.getElementById("acceptTerms").checked;
 
+
             if (!name || !email || !email.includes("@")) {
+
                 showMessage(message, t("invalid"), "error");
+
                 return;
+
             }
+
 
             if (password.length < 8) {
+
                 showMessage(message, t("shortPassword"), "error");
+
                 return;
+
             }
+
 
             if (password !== confirm) {
+
                 showMessage(message, t("mismatch"), "error");
+
                 return;
+
             }
 
+
             if (!terms) {
+
                 showMessage(message, t("termsError"), "error");
+
                 return;
+
             }
+
 
             var button = form.querySelector(
                 'button[type="submit"]'
@@ -459,27 +569,17 @@
 
             button.disabled = true;
 
+
             try {
 
                 await window.MagicAPI.register({
+
                     full_name: name,
                     email: email,
                     password: password
+
                 });
 
-                if (!window.MagicAPI.getToken()) {
-                    showMessage(
-                        message,
-                        t("successRegister"),
-                        "success"
-                    );
-
-                    setTimeout(function () {
-                        window.location.href = "login.html";
-                    }, 1200);
-
-                    return;
-                }
 
                 showMessage(
                     message,
@@ -487,9 +587,26 @@
                     "success"
                 );
 
+
+                if (!window.MagicAPI.getToken()) {
+
+                    setTimeout(function () {
+
+                        window.location.href = "login.html";
+
+                    }, 1200);
+
+                    return;
+
+                }
+
+
                 setTimeout(function () {
+
                     window.location.replace("index.html");
+
                 }, 900);
+
 
             } catch (error) {
 
@@ -509,7 +626,10 @@
 
     }
 
-    /* LOGIN */
+
+    /* =====================================
+       LOGIN
+    ===================================== */
 
     if (!isRegister) {
 
@@ -517,15 +637,18 @@
 
         var message = document.getElementById("loginMessage");
 
+
         form.addEventListener("submit", async function (event) {
 
             event.preventDefault();
+
 
             var email =
                 document.getElementById("email").value.trim();
 
             var password =
                 document.getElementById("password").value;
+
 
             if (!email || !email.includes("@") || !password) {
 
@@ -535,18 +658,23 @@
 
             }
 
+
             var button = form.querySelector(
                 'button[type="submit"]'
             );
 
             button.disabled = true;
 
+
             try {
 
                 await window.MagicAPI.login({
+
                     email: email,
                     password: password
+
                 });
+
 
                 showMessage(
                     message,
@@ -554,9 +682,13 @@
                     "success"
                 );
 
+
                 setTimeout(function () {
+
                     window.location.replace("index.html");
+
                 }, 700);
+
 
             } catch (error) {
 
@@ -574,9 +706,13 @@
 
         });
 
-        /* FORGOT PASSWORD */
+
+        /* =====================================
+           FORGOT PASSWORD
+        ===================================== */
 
         var forgot = document.querySelector(".forgot-link");
+
 
         if (forgot) {
 
@@ -596,7 +732,10 @@
 
     }
 
-    /* INITIALIZE */
+
+    /* =====================================
+       INITIALIZE
+    ===================================== */
 
     setLanguage(language);
 
