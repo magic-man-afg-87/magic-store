@@ -1,5 +1,6 @@
 /* =====================================
    MAGIC STORE API
+   Version 2.0
 ===================================== */
 
 (function () {
@@ -12,37 +13,116 @@
     const TOKEN_KEY = "magic-token";
 
 
+    /* =====================================
+       TOKEN MANAGEMENT
+    ===================================== */
+
     function getToken() {
+
         return localStorage.getItem(TOKEN_KEY);
+
     }
 
 
     function saveToken(token) {
+
+        if (!token) return;
+
         localStorage.setItem(TOKEN_KEY, token);
+
     }
 
 
     function removeToken() {
+
         localStorage.removeItem(TOKEN_KEY);
+
     }
 
 
-    async function request(endpoint, options = {}) {
+    function clearToken() {
+
+        removeToken();
+
+    }
+
+
+    function isLoggedIn() {
+
+        return !!getToken();
+
+    }
+
+
+    /* =====================================
+       ERROR HANDLING
+    ===================================== */
+
+    function createError(message, status, data) {
+
+        const error = new Error(
+            message || "خطای ناشناخته"
+        );
+
+        error.status = status || 0;
+
+        error.data = data || null;
+
+        return error;
+
+    }
+
+
+    /* =====================================
+       REQUEST SYSTEM
+    ===================================== */
+
+    async function request(endpoint, options) {
+
+        options = options || {};
 
         const method = options.method || "GET";
 
         const headers = {
+
             "Accept": "application/json"
+
         };
+
 
         const token = getToken();
 
         if (token) {
-            headers.Authorization = "Bearer " + token;
+
+            headers["Authorization"] =
+                "Bearer " + token;
+
         }
 
-        if (options.body) {
-            headers["Content-Type"] = "application/json";
+
+        let body;
+
+        if (
+            options.body !== undefined &&
+            options.body !== null
+        ) {
+
+            headers["Content-Type"] =
+                "application/json";
+
+            body = JSON.stringify(options.body);
+
+        }
+
+
+        if (options.headers) {
+
+            Object.keys(options.headers).forEach(function (key) {
+
+                headers[key] = options.headers[key];
+
+            });
+
         }
 
 
@@ -50,63 +130,336 @@
 
         try {
 
-            response = await fetch(BASE_URL + endpoint, {
-                method: method,
-                headers: headers,
-                body: options.body
-                    ? JSON.stringify(options.body)
-                    : undefined
-            });
+            response = await fetch(
+                BASE_URL + endpoint,
+                {
+                    method: method,
+                    headers: headers,
+                    body: body,
+                    signal: options.signal
+                }
+            );
 
         } catch (error) {
 
-            throw new Error(
-                "ارتباط با سرور برقرار نشد. اتصال اینترنت و CORS را بررسی کن."
+            throw createError(
+                "ارتباط با سرور برقرار نشد. اینترنت را بررسی کن.",
+                0
             );
 
         }
 
 
-        let data;
+        let data = null;
 
-        try {
+        const responseText = await response.text();
 
-            data = await response.json();
+        if (responseText) {
 
-        } catch (error) {
+            try {
 
-            throw new Error(
-                "پاسخ سرور معتبر نیست."
+                data = JSON.parse(responseText);
+
+            } catch (error) {
+
+                throw createError(
+                    "پاسخ سرور معتبر نیست.",
+                    response.status
+                );
+
+            }
+
+        }
+
+
+        if (!response.ok) {
+
+            throw createError(
+                data && (
+                    data.message ||
+                    data.error
+                ) || "خطا در ارتباط با سرور.",
+                response.status,
+                data
             );
 
         }
 
 
-        if (!response.ok || data.success === false) {
+        if (data && data.success === false) {
 
-            throw new Error(
+            throw createError(
                 data.message ||
                 data.error ||
-                "خطا در ارتباط با سرور."
+                "عملیات انجام نشد.",
+                response.status,
+                data
             );
 
         }
+
 
         return data;
 
     }
 
 
-    /* =================================
+    /* =====================================
+       AUTH TOKEN RESPONSE
+    ===================================== */
+
+    function handleAuthResponse(data) {
+
+        if (!data) return;
+
+        let token = data.token;
+
+        if (
+            !token &&
+            data.data &&
+            data.data.token
+        ) {
+
+            token = data.data.token;
+
+        }
+
+        if (token) {
+
+            saveToken(token);
+
+        }
+
+    }
+
+
+    /* =====================================
+       AUTHENTICATION
+    ===================================== */
+
+    async function register(fullName, email, password) {
+
+        /*
+         * پشتیبانی از هر دو حالت:
+         *
+         * register(name, email, password)
+         *
+         * register({
+         *   full_name: name,
+         *   email: email,
+         *   password: password
+         * })
+         */
+
+        let userData;
+
+        if (
+            typeof fullName === "object" &&
+            fullName !== null
+        ) {
+
+            userData = {
+
+                full_name: fullName.full_name,
+                email: fullName.email,
+                password: fullName.password
+
+            };
+
+        } else {
+
+            userData = {
+
+                full_name: fullName,
+                email: email,
+                password: password
+
+            };
+
+        }
+
+
+        const data = await request(
+            "/api/auth/register",
+            {
+                method: "POST",
+                body: userData
+            }
+        );
+
+
+        handleAuthResponse(data);
+
+        return data;
+
+    }
+
+
+    async function login(email, password) {
+
+        /*
+         * پشتیبانی از هر دو حالت:
+         *
+         * login(email, password)
+         *
+         * login({
+         *   email: email,
+         *   password: password
+         * })
+         */
+
+        let userData;
+
+        if (
+            typeof email === "object" &&
+            email !== null
+        ) {
+
+            userData = {
+
+                email: email.email,
+                password: email.password
+
+            };
+
+        } else {
+
+            userData = {
+
+                email: email,
+                password: password
+
+            };
+
+        }
+
+
+        const data = await request(
+            "/api/auth/login",
+            {
+                method: "POST",
+                body: userData
+            }
+        );
+
+
+        handleAuthResponse(data);
+
+        return data;
+
+    }
+
+
+    function getMe() {
+
+        return request("/api/auth/me");
+
+    }
+
+
+    async function logout() {
+
+        try {
+
+            return await request(
+                "/api/auth/logout",
+                {
+                    method: "POST"
+                }
+            );
+
+        } finally {
+
+            removeToken();
+
+        }
+
+    }
+
+
+    /* =====================================
+       CATEGORIES
+    ===================================== */
+
+    function getCategories() {
+
+        return request("/api/categories");
+
+    }
+
+
+    /* =====================================
+       APPLICATIONS
+    ===================================== */
+
+    function getApps(categoryId, limit) {
+
+        let url =
+            "/api/apps?limit=" +
+            encodeURIComponent(limit || 100);
+
+
+        if (
+            categoryId &&
+            categoryId !== "all"
+        ) {
+
+            url += "&category=" +
+                encodeURIComponent(categoryId);
+
+        }
+
+
+        return request(url);
+
+    }
+
+
+    function searchApps(query) {
+
+        return request(
+            "/api/search?q=" +
+            encodeURIComponent(query || "")
+        );
+
+    }
+
+
+    function getApp(slug) {
+
+        return request(
+            "/api/apps/" +
+            encodeURIComponent(slug)
+        );
+
+    }
+
+
+    /* =====================================
+       SERVER STATUS
+    ===================================== */
+
+    function health() {
+
+        return request("/api/health");
+
+    }
+
+
+    /* =====================================
        PUBLIC API
-    ================================= */
+    ===================================== */
 
     window.MagicAPI = {
+
+        /* Configuration */
 
         BASE_URL: BASE_URL,
 
         TOKEN_KEY: TOKEN_KEY,
 
+
+        /* Token */
 
         getToken: getToken,
 
@@ -114,136 +467,51 @@
 
         removeToken: removeToken,
 
+        clearToken: clearToken,
 
-        health: function () {
-
-            return request("/api/health");
-
-        },
+        isLoggedIn: isLoggedIn,
 
 
-        getCategories: function () {
+        /* Authentication */
 
-            return request("/api/categories");
+        register: register,
 
-        },
+        login: login,
 
+        me: getMe,
 
-        getApps: function (categoryId, limit) {
+        getMe: getMe,
 
-            let url = "/api/apps?limit=" + (limit || 100);
-
-            if (
-                categoryId &&
-                categoryId !== "all"
-            ) {
-
-                url += "&category=" +
-                    encodeURIComponent(categoryId);
-
-            }
-
-            return request(url);
-
-        },
+        logout: logout,
 
 
-        searchApps: function (query) {
+        /* Categories */
 
-            return request(
-                "/api/search?q=" +
-                encodeURIComponent(query)
-            );
-
-        },
+        getCategories: getCategories,
 
 
-        getApp: function (slug) {
+        /* Applications */
 
-            return request(
-                "/api/apps/" +
-                encodeURIComponent(slug)
-            );
+        getApps: getApps,
 
-        },
+        searchApps: searchApps,
 
-
-        register: async function (
-            fullName,
-            email,
-            password
-        ) {
-
-            const data = await request(
-                "/api/auth/register",
-                {
-                    method: "POST",
-
-                    body: {
-                        full_name: fullName,
-                        email: email,
-                        password: password
-                    }
-                }
-            );
-
-            if (data.token) {
-                saveToken(data.token);
-            }
-
-            return data;
-
-        },
+        getApp: getApp,
 
 
-        login: async function (email, password) {
+        /* Server */
 
-            const data = await request(
-                "/api/auth/login",
-                {
-                    method: "POST",
-
-                    body: {
-                        email: email,
-                        password: password
-                    }
-                }
-            );
-
-            if (data.token) {
-                saveToken(data.token);
-            }
-
-            return data;
-
-        },
+        health: health,
 
 
-        me: function () {
+        /* Generic request */
 
-            return request("/api/auth/me");
-
-        },
+        request: request,
 
 
-        logout: async function () {
+        /* Current user */
 
-            try {
-
-                await request(
-                    "/api/auth/logout",
-                    {
-                        method: "POST"
-                    }
-                );
-
-            } finally {
-
-                removeToken();
-
-            }
-
-        }
+        getCurrentUser: getMe
 
     };
 
