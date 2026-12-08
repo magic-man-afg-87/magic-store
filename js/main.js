@@ -11,14 +11,17 @@
        HELPERS
     ================================= */
 
-    const $ = (selector, parent = document) =>
-        parent.querySelector(selector);
-
-    const $$ = (selector, parent = document) =>
-        Array.from(parent.querySelectorAll(selector));
+    const $ = function (selector, parent) {
+        return (parent || document).querySelector(selector);
+    };
 
 
-    const TOKEN_KEY = "magic-token";
+    const $$ = function (selector, parent) {
+        return Array.from(
+            (parent || document).querySelectorAll(selector)
+        );
+    };
+
 
     const LANGUAGE_KEY = "magic-language";
 
@@ -27,7 +30,7 @@
 
     function escapeHTML(value) {
 
-        return String(value ?? "").replace(
+        return String(value == null ? "" : value).replace(
             /[&<>"']/g,
             function (char) {
 
@@ -97,11 +100,9 @@
             "logout": "خروج از حساب",
 
             "movies": "دنیای فیلم‌ها",
-
             "comingSoon": "به‌زودی",
 
             "all": "همه",
-
             "downloads": "دانلود",
             "version": "نسخه",
 
@@ -140,12 +141,10 @@
             "logout": "Sign Out",
 
             "movies": "Movies",
-
             "comingSoon": "Coming Soon",
 
             "all": "All",
-
-            "downloads": "Downloads",
+            "downloads": "Download",
             "version": "Version",
 
             "account": "Account",
@@ -183,12 +182,10 @@
             "logout": "تسجيل الخروج",
 
             "movies": "الأفلام",
-
             "comingSoon": "قريباً",
 
             "all": "الكل",
-
-            "downloads": "التنزيلات",
+            "downloads": "تنزيل",
             "version": "الإصدار",
 
             "account": "الحساب",
@@ -226,12 +223,10 @@
             "logout": "Abmelden",
 
             "movies": "Filme",
-
             "comingSoon": "Demnächst",
 
             "all": "Alle",
-
-            "downloads": "Downloads",
+            "downloads": "Download",
             "version": "Version",
 
             "account": "Konto",
@@ -257,15 +252,17 @@
 
     function tr(key) {
 
-        return translations[getLanguage()][key] ||
-               translations.fa[key] ||
-               key;
+        const language = getLanguage();
+
+        return translations[language][key] ||
+            translations.fa[key] ||
+            key;
 
     }
 
 
     /* =================================
-       SPLASH SCREEN
+       SPLASH
     ================================= */
 
     function initializeSplash() {
@@ -274,13 +271,7 @@
 
         if (!splash) return;
 
-        let closed = false;
-
-        function closeSplash() {
-
-            if (closed) return;
-
-            closed = true;
+        setTimeout(function () {
 
             splash.classList.add("hide");
 
@@ -292,10 +283,7 @@
 
             }, 350);
 
-        }
-
-        // بدون وابستگی به window.load
-        setTimeout(closeSplash, 1100);
+        }, 1000);
 
     }
 
@@ -310,24 +298,32 @@
             language = "fa";
         }
 
-        localStorage.setItem(LANGUAGE_KEY, language);
+        localStorage.setItem(
+            LANGUAGE_KEY,
+            language
+        );
 
-        const rtl = language === "fa" || language === "ar";
+
+        const rtl =
+            language === "fa" ||
+            language === "ar";
+
 
         document.documentElement.lang = language;
 
-        document.documentElement.dir = rtl ? "rtl" : "ltr";
+        document.documentElement.dir =
+            rtl ? "rtl" : "ltr";
 
 
-        $all("[data-i18n]").forEach(function (element) {
+        $$("[data-i18n]").forEach(function (element) {
 
             const key = element.dataset.i18n;
 
-            if (translations[language][key]) {
+            const translated =
+                translations[language][key];
 
-                element.textContent =
-                    translations[language][key];
-
+            if (translated) {
+                element.textContent = translated;
             }
 
         });
@@ -336,15 +332,18 @@
         const currentLanguage = $("#currentLanguage");
 
         if (currentLanguage) {
-            currentLanguage.textContent = language.toUpperCase();
+
+            currentLanguage.textContent =
+                language.toUpperCase();
+
         }
 
 
-        const languageMenu = $("#languageMenu");
+        const menu = $("#languageMenu");
 
-        if (languageMenu) {
+        if (menu) {
 
-            $$("[data-lang]", languageMenu).forEach(function (button) {
+            $$("[data-lang]", menu).forEach(function (button) {
 
                 button.classList.toggle(
                     "active",
@@ -360,24 +359,54 @@
 
         const appsSearchInput = $("#appsSearchInput");
 
+
         if (searchInput) {
-            searchInput.placeholder = tr("searchPlaceholder");
+            searchInput.placeholder =
+                tr("searchPlaceholder");
         }
 
         if (appsSearchInput) {
-            appsSearchInput.placeholder = tr("searchPlaceholder");
+            appsSearchInput.placeholder =
+                tr("searchPlaceholder");
         }
 
 
-        const allButton = $('#categoryFilter [data-category="all"]');
+        const mobileLinks = $$("#mobileMenu [data-page-link]");
 
-        if (allButton) {
-            allButton.textContent = tr("all");
-        }
+        const mobileKeys = [
+            "nav.home",
+            "nav.apps",
+            "nav.movies",
+            "nav.account"
+        ];
 
-        updateNavigation();
+        mobileLinks.forEach(function (link, index) {
 
-        renderCategories();
+            if (translations[language][mobileKeys[index]]) {
+
+                link.textContent =
+                    translations[language][mobileKeys[index]];
+
+            }
+
+        });
+
+
+        const bottomLinks = $$(".mobile-bottom-nav small");
+
+        bottomLinks.forEach(function (element, index) {
+
+            if (translations[language][mobileKeys[index]]) {
+
+                element.textContent =
+                    translations[language][mobileKeys[index]];
+
+            }
+
+        });
+
+
+        renderCategoryFilter();
 
         renderHomeApps();
 
@@ -389,6 +418,7 @@
     function initializeLanguage() {
 
         applyLanguage(getLanguage());
+
 
         const toggle = $("#languageToggle");
 
@@ -445,34 +475,34 @@
             theme = "light";
         }
 
-        localStorage.setItem(THEME_KEY, theme);
+
+        localStorage.setItem(
+            THEME_KEY,
+            theme
+        );
+
 
         document.documentElement.setAttribute(
             "data-theme",
             theme
         );
 
+
         const button = $("#themeToggle");
 
-        if (button) {
+        if (!button) return;
 
-            button.setAttribute(
-                "aria-label",
-                theme === "dark" ? "Light theme" : "Dark theme"
+
+        const path = $("path", button);
+
+        if (path) {
+
+            path.setAttribute(
+                "d",
+                theme === "dark"
+                    ? "M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
+                    : "M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12z"
             );
-
-            const path = $("path", button);
-
-            if (path) {
-
-                path.setAttribute(
-                    "d",
-                    theme === "dark"
-                        ? "M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-                        : "M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12z"
-                );
-
-            }
 
         }
 
@@ -485,9 +515,11 @@
             localStorage.getItem(THEME_KEY) || "light"
         );
 
+
         const button = $("#themeToggle");
 
         if (!button) return;
+
 
         button.addEventListener("click", function () {
 
@@ -504,24 +536,26 @@
 
 
     /* =================================
-       PAGE NAVIGATION
+       NAVIGATION
     ================================= */
 
     let currentPage = "home";
 
 
-    function navigate(page) {
+    function navigate(page, updateHistory) {
 
-        const pages = [
+        const validPages = [
             "home",
             "apps",
             "movies",
             "account"
         ];
 
-        if (!pages.includes(page)) {
+
+        if (!validPages.includes(page)) {
             page = "home";
         }
+
 
         currentPage = page;
 
@@ -538,15 +572,29 @@
 
         $$("[data-page-link]").forEach(function (link) {
 
-            const active =
-                link.dataset.pageLink === page;
-
-            link.classList.toggle("active", active);
+            link.classList.toggle(
+                "active",
+                link.dataset.pageLink === page
+            );
 
         });
 
 
-        history.replaceState(null, "", "#" + page);
+        if (updateHistory) {
+
+            const newHash = "#" + page;
+
+            if (location.hash !== newHash) {
+
+                history.pushState(
+                    { page: page },
+                    "",
+                    newHash
+                );
+
+            }
+
+        }
 
 
         const menu = $("#mobileMenu");
@@ -556,32 +604,21 @@
         }
 
 
-        if (page === "account") {
-            loadAccount();
+        const menuButton = $("#menuToggle");
+
+        if (menuButton) {
+            menuButton.classList.remove("active");
         }
 
-        if (page === "apps") {
-            loadApps();
+
+        if (page === "account") {
+            loadAccount();
         }
 
 
         window.scrollTo({
             top: 0,
             behavior: "smooth"
-        });
-
-    }
-
-
-    function updateNavigation() {
-
-        $$("[data-page-link]").forEach(function (link) {
-
-            link.classList.toggle(
-                "active",
-                link.dataset.pageLink === currentPage
-            );
-
         });
 
     }
@@ -595,20 +632,34 @@
 
                 event.preventDefault();
 
-                navigate(link.dataset.pageLink);
+                navigate(
+                    link.dataset.pageLink,
+                    true
+                );
 
             });
 
         });
 
 
-        const page = location.hash.replace("#", "");
+        const initialPage =
+            location.hash.replace("#", "");
+
 
         navigate(
-            ["home", "apps", "movies", "account"].includes(page)
-                ? page
-                : "home"
+            initialPage || "home",
+            false
         );
+
+
+        window.addEventListener("popstate", function () {
+
+            navigate(
+                location.hash.replace("#", "") || "home",
+                false
+            );
+
+        });
 
     }
 
@@ -626,7 +677,9 @@
         if (!button || !menu) return;
 
 
-        button.addEventListener("click", function () {
+        button.addEventListener("click", function (event) {
+
+            event.stopPropagation();
 
             menu.classList.toggle("show");
 
@@ -654,7 +707,7 @@
 
 
     /* =================================
-       INSTALL PWA
+       PWA INSTALL
     ================================= */
 
     let installPrompt = null;
@@ -674,12 +727,7 @@
         );
 
 
-        const installButton = $("#installButton");
-
-        const shortcutButton = $("#shortcutButton");
-
-
-        async function install() {
+        async function installApp() {
 
             if (!installPrompt) {
 
@@ -691,24 +739,46 @@
 
             }
 
-            installPrompt.prompt();
 
-            await installPrompt.userChoice;
+            try {
+
+                await installPrompt.prompt();
+
+                await installPrompt.userChoice;
+
+            } catch (error) {
+
+                console.error("Install:", error);
+
+            }
+
 
             installPrompt = null;
 
         }
 
 
+        const installButton = $("#installButton");
+
+        const shortcutButton = $("#shortcutButton");
+
+
         if (installButton) {
 
-            installButton.addEventListener("click", install);
+            installButton.addEventListener(
+                "click",
+                installApp
+            );
 
         }
 
+
         if (shortcutButton) {
 
-            shortcutButton.addEventListener("click", install);
+            shortcutButton.addEventListener(
+                "click",
+                installApp
+            );
 
         }
 
@@ -716,21 +786,27 @@
 
 
     /* =================================
-       DATA
+       APPLICATION DATA
     ================================= */
 
     let categories = [];
 
-    let apps = [];
+    let allApps = [];
+
+    let visibleApps = [];
 
     let selectedCategory = "all";
 
+    let searchMode = false;
+
 
     /* =================================
-       CATEGORIES
+       CATEGORY DATA
     ================================= */
 
     async function loadCategories() {
+
+        const grid = $("#categoryGrid");
 
         try {
 
@@ -744,9 +820,10 @@
 
         } catch (error) {
 
-            console.error("Categories:", error);
-
-            const grid = $("#categoryGrid");
+            console.error(
+                "Categories API:",
+                error
+            );
 
             if (grid) {
 
@@ -770,7 +847,11 @@
 
         if (!categories.length) {
 
-            grid.innerHTML = "";
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <p>${escapeHTML(tr("empty"))}</p>
+                </div>
+            `;
 
             return;
 
@@ -790,7 +871,15 @@
         grid.innerHTML = categories.map(function (category, index) {
 
             const icon = category.icon_url
-                ? `<img src="${escapeHTML(category.icon_url)}" alt="">`
+
+                ? `
+                    <img
+                        src="${escapeHTML(category.icon_url)}"
+                        alt=""
+                        loading="lazy"
+                    >
+                `
+
                 : "▦";
 
 
@@ -821,11 +910,22 @@
 
             button.addEventListener("click", function () {
 
-                selectedCategory = button.dataset.categoryId;
+                selectedCategory =
+                    button.dataset.categoryId;
 
-                navigate("apps");
+                searchMode = false;
 
-                loadApps(selectedCategory);
+                const searchInput = $("#appsSearchInput");
+
+                if (searchInput) {
+                    searchInput.value = "";
+                }
+
+                renderCategoryFilter();
+
+                navigate("apps", true);
+
+                renderAllApps();
 
             });
 
@@ -833,6 +933,10 @@
 
     }
 
+
+    /* =================================
+       CATEGORY FILTER
+    ================================= */
 
     function renderCategoryFilter() {
 
@@ -859,7 +963,11 @@
             html += `
 
                 <button
-                    class="filter-chip ${selectedCategory == category.id ? "active" : ""}"
+                    class="filter-chip ${
+                        String(selectedCategory) === String(category.id)
+                            ? "active"
+                            : ""
+                    }"
                     data-category="${escapeHTML(category.id)}"
                     type="button"
                 >
@@ -878,15 +986,20 @@
 
             button.addEventListener("click", function () {
 
-                selectedCategory = button.dataset.category;
+                selectedCategory =
+                    button.dataset.category;
+
+                searchMode = false;
+
+                const searchInput = $("#appsSearchInput");
+
+                if (searchInput) {
+                    searchInput.value = "";
+                }
 
                 renderCategoryFilter();
 
-                loadApps(
-                    selectedCategory === "all"
-                        ? null
-                        : selectedCategory
-                );
+                renderAllApps();
 
             });
 
@@ -902,6 +1015,7 @@
     function createAppCard(app) {
 
         const icon = app.icon_url
+
             ? `
                 <img
                     class="app-icon"
@@ -910,6 +1024,7 @@
                     loading="lazy"
                 >
             `
+
             : `
                 <div class="app-icon app-icon-placeholder">
                     M
@@ -917,8 +1032,13 @@
             `;
 
 
-        const download = app.download_url
-            ? `
+        let downloadButton;
+
+
+        if (app.download_url) {
+
+            downloadButton = `
+
                 <a
                     class="app-download"
                     href="${escapeHTML(app.download_url)}"
@@ -927,12 +1047,20 @@
                 >
                     ${escapeHTML(tr("downloads"))}
                 </a>
-            `
-            : `
+
+            `;
+
+        } else {
+
+            downloadButton = `
+
                 <span class="app-version">
                     ${escapeHTML(tr("comingSoon"))}
                 </span>
+
             `;
+
+        }
 
 
         return `
@@ -951,7 +1079,8 @@
 
                         <p>
                             ★ ${Number(app.average_rating || 0).toFixed(1)}
-                            · ${Number(app.downloads_count || 0).toLocaleString()}
+                            ·
+                            ${Number(app.downloads_count || 0).toLocaleString()}
                         </p>
 
                     </div>
@@ -967,11 +1096,14 @@
                 <div class="app-card-bottom">
 
                     <span class="app-version">
+
                         ${escapeHTML(tr("version"))}
+
                         ${escapeHTML(app.version || "-")}
+
                     </span>
 
-                    ${download}
+                    ${downloadButton}
 
                 </div>
 
@@ -982,109 +1114,30 @@
     }
 
 
+    /* =================================
+       APP RENDERING
+    ================================= */
+
     function renderAppList(container, list) {
 
         if (!container) return;
 
+
         if (!list || !list.length) {
 
-            container.innerHTML = `
-                <div class="empty-state">
-                    <div>⌕</div>
-                    <h3>${escapeHTML(tr("empty"))}</h3>
-                </div>
-            `;
+            container.innerHTML = "";
 
             return;
 
         }
 
-        container.innerHTML = list.map(createAppCard).join("");
+
+        container.innerHTML = list.map(
+            createAppCard
+        ).join("");
 
     }
 
-
-    /* =================================
-       LOAD APPLICATIONS
-    ================================= */
-
-    async function loadApps(categoryId = null) {
-
-        const container = $("#allApps");
-
-        if (!container) return;
-
-
-        container.innerHTML = `
-            <div class="loading-card"></div>
-            <div class="loading-card"></div>
-        `;
-
-
-        try {
-
-            const data = await MagicAPI.getApps(categoryId);
-
-            apps = data.apps || [];
-
-            renderAllApps();
-
-        } catch (error) {
-
-            console.error("Apps:", error);
-
-            container.innerHTML = `
-                <div class="empty-state">
-                    <div>!</div>
-                    <h3>${escapeHTML(tr("error"))}</h3>
-                    <button class="btn-primary" id="retryApps">
-                        تلاش مجدد
-                    </button>
-                </div>
-            `;
-
-            const retry = $("#retryApps");
-
-            if (retry) {
-
-                retry.addEventListener("click", function () {
-
-                    loadApps(categoryId);
-
-                });
-
-            }
-
-        }
-
-    }
-
-
-    function renderAllApps() {
-
-        const container = $("#allApps");
-
-        if (!container) return;
-
-
-        const list = selectedCategory === "all"
-            ? apps
-            : apps.filter(function (app) {
-
-                return String(app.category_id) ===
-                       String(selectedCategory);
-
-            });
-
-
-        renderAppList(container, list);
-
-    }
-
-
-    /* =================================
-       HOME APPS
-    ================================= */
 
     function renderHomeApps() {
 
@@ -1093,31 +1146,35 @@
         const latest = $("#latestApps");
 
 
-        if (!apps.length) {
+        if (!allApps.length) {
 
-            if (popular) popular.innerHTML = "";
+            renderAppList(popular, []);
 
-            if (latest) latest.innerHTML = "";
+            renderAppList(latest, []);
 
             return;
 
         }
 
 
-        const popularList = [...apps].sort(function (a, b) {
+        const popularList = [...allApps].sort(
+            function (a, b) {
 
-            return Number(b.downloads_count || 0) -
-                   Number(a.downloads_count || 0);
+                return Number(b.downloads_count || 0) -
+                    Number(a.downloads_count || 0);
 
-        }).slice(0, 4);
+            }
+        ).slice(0, 4);
 
 
-        const latestList = [...apps].sort(function (a, b) {
+        const latestList = [...allApps].sort(
+            function (a, b) {
 
-            return new Date(b.created_at || 0) -
-                   new Date(a.created_at || 0);
+                return new Date(b.created_at || 0) -
+                    new Date(a.created_at || 0);
 
-        }).slice(0, 4);
+            }
+        ).slice(0, 4);
 
 
         renderAppList(popular, popularList);
@@ -1127,31 +1184,200 @@
     }
 
 
-    /* =================================
-       SEARCH
-    ================================= */
+    function renderAllApps() {
 
-    async function performSearch(query) {
+        const container = $("#allApps");
 
-        query = query.trim();
+        const empty = $("#appsEmpty");
 
-        if (!query) {
+        if (!container) return;
 
-            selectedCategory = "all";
 
-            loadApps();
+        if (searchMode) {
+
+            visibleApps = [...visibleApps];
+
+        } else if (selectedCategory === "all") {
+
+            visibleApps = [...allApps];
+
+        } else {
+
+            visibleApps = allApps.filter(function (app) {
+
+                return String(app.category_id) ===
+                    String(selectedCategory);
+
+            });
+
+        }
+
+
+        if (!visibleApps.length) {
+
+            container.innerHTML = "";
+
+            if (empty) {
+                empty.classList.remove("hidden");
+            }
 
             return;
 
         }
 
 
-        navigate("apps");
+        if (empty) {
+            empty.classList.add("hidden");
+        }
+
+
+        renderAppList(
+            container,
+            visibleApps
+        );
+
+    }
+
+
+    /* =================================
+       LOAD APPLICATIONS
+    ================================= */
+
+    async function loadApps() {
+
+        const container = $("#allApps");
+
+        if (container) {
+
+            container.innerHTML = `
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+                <div class="loading-card"></div>
+            `;
+
+        }
+
+
+        try {
+
+            const data = await MagicAPI.getApps(
+                null,
+                100
+            );
+
+
+            allApps = data.apps || [];
+
+            visibleApps = [...allApps];
+
+            selectedCategory = "all";
+
+            searchMode = false;
+
+
+            renderCategoryFilter();
+
+            renderHomeApps();
+
+            renderAllApps();
+
+
+        } catch (error) {
+
+            console.error(
+                "Apps API:",
+                error
+            );
+
+
+            if (container) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div>!</div>
+
+                        <h3>
+                            ${escapeHTML(tr("error"))}
+                        </h3>
+
+                        <button
+                            class="btn-primary"
+                            id="retryApps"
+                            type="button"
+                        >
+                            تلاش مجدد
+                        </button>
+
+                    </div>
+                `;
+
+
+                const retry = $("#retryApps");
+
+                if (retry) {
+
+                    retry.addEventListener(
+                        "click",
+                        loadApps
+                    );
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+    /* =================================
+       SEARCH
+    ================================= */
+
+    let searchTimer = null;
+
+    let searchRequestNumber = 0;
+
+
+    async function performSearch(query) {
+
+        query = query.trim();
+
+
+        if (!query) {
+
+            searchMode = false;
+
+            selectedCategory = "all";
+
+            visibleApps = [...allApps];
+
+            renderCategoryFilter();
+
+            renderAllApps();
+
+            return;
+
+        }
+
+
+        navigate("apps", true);
 
 
         const container = $("#allApps");
 
+        const empty = $("#appsEmpty");
+
         if (!container) return;
+
+
+        if (empty) {
+            empty.classList.add("hidden");
+        }
+
+
+        const requestNumber = ++searchRequestNumber;
 
 
         container.innerHTML = `
@@ -1164,22 +1390,44 @@
 
             const data = await MagicAPI.searchApps(query);
 
-            apps = data.apps || [];
+
+            // جلوگیری از جایگزین شدن نتیجه جستجوی جدید با نتیجه قدیمی
+            if (requestNumber !== searchRequestNumber) {
+                return;
+            }
+
+
+            searchMode = true;
 
             selectedCategory = "all";
+
+            visibleApps = data.apps || [];
 
             renderCategoryFilter();
 
             renderAllApps();
 
+
         } catch (error) {
 
-            console.error("Search:", error);
+            if (requestNumber !== searchRequestNumber) {
+                return;
+            }
+
+
+            console.error(
+                "Search API:",
+                error
+            );
+
 
             container.innerHTML = `
                 <div class="empty-state">
                     <div>!</div>
-                    <h3>${escapeHTML(tr("error"))}</h3>
+
+                    <h3>
+                        ${escapeHTML(tr("error"))}
+                    </h3>
                 </div>
             `;
 
@@ -1192,18 +1440,18 @@
 
         const form = $("#searchForm");
 
-        const input = $("#searchInput");
+        const homeInput = $("#searchInput");
 
         const appsInput = $("#appsSearchInput");
 
 
-        if (form && input) {
+        if (form && homeInput) {
 
             form.addEventListener("submit", function (event) {
 
                 event.preventDefault();
 
-                performSearch(input.value);
+                performSearch(homeInput.value);
 
             });
 
@@ -1212,15 +1460,16 @@
 
         if (appsInput) {
 
-            let timer;
-
             appsInput.addEventListener("input", function () {
 
-                clearTimeout(timer);
+                clearTimeout(searchTimer);
 
-                timer = setTimeout(function () {
+                const query = appsInput.value;
 
-                    performSearch(appsInput.value);
+
+                searchTimer = setTimeout(function () {
+
+                    performSearch(query);
 
                 }, 400);
 
@@ -1241,10 +1490,11 @@
 
         const loggedIn = $("#loggedIn");
 
+
         if (!loggedOut || !loggedIn) return;
 
 
-        const token = localStorage.getItem(TOKEN_KEY);
+        const token = MagicAPI.getToken();
 
 
         if (!token) {
@@ -1270,20 +1520,33 @@
             }
 
 
-            $("#accountName").textContent =
-                user.full_name || "User";
+            const name = $("#accountName");
 
-            $("#accountEmail").textContent =
-                user.email || "";
+            const email = $("#accountEmail");
 
-            $("#accountId").textContent =
-                user.id || "-";
+            const id = $("#accountId");
 
-            $("#accountRole").textContent =
-                user.role || "user";
-
+            const role = $("#accountRole");
 
             const avatar = $("#accountAvatar");
+
+
+            if (name) {
+                name.textContent = user.full_name || "User";
+            }
+
+            if (email) {
+                email.textContent = user.email || "";
+            }
+
+            if (id) {
+                id.textContent = user.id || "-";
+            }
+
+            if (role) {
+                role.textContent = user.role || "user";
+            }
+
 
             if (avatar) {
 
@@ -1293,7 +1556,12 @@
                         <img
                             src="${escapeHTML(user.avatar_url)}"
                             alt=""
-                            style="width:100%;height:100%;object-fit:cover;border-radius:inherit"
+                            style="
+                                width:100%;
+                                height:100%;
+                                object-fit:cover;
+                                border-radius:inherit;
+                            "
                         >
                     `;
 
@@ -1314,9 +1582,13 @@
 
         } catch (error) {
 
-            console.error("Account:", error);
+            console.error(
+                "Account API:",
+                error
+            );
 
-            localStorage.removeItem(TOKEN_KEY);
+
+            MagicAPI.removeToken();
 
             loggedIn.classList.add("hidden");
 
@@ -1342,22 +1614,26 @@
 
             button.disabled = true;
 
+
             try {
 
                 await MagicAPI.logout();
 
             } catch (error) {
 
-                console.error("Logout:", error);
+                console.error(
+                    "Logout:",
+                    error
+                );
 
                 MagicAPI.removeToken();
 
             }
 
 
-            showToast("با موفقیت از حساب خارج شدی.");
-
             await loadAccount();
+
+            showToast("با موفقیت از حساب خارج شدی.");
 
             button.disabled = false;
 
@@ -1372,7 +1648,6 @@
 
     async function initialize() {
 
-        // اسپلش مستقل از بارگذاری تصاویر و window.load
         initializeSplash();
 
         initializeLanguage();
@@ -1390,7 +1665,7 @@
         initializeLogout();
 
 
-        // بارگذاری اطلاعات از API
+        // دریافت هم‌زمان اطلاعات از سرور
         await Promise.all([
             loadCategories(),
             loadApps()
@@ -1399,8 +1674,14 @@
 
         renderHomeApps();
 
+        renderAllApps();
+
     }
 
+
+    /* =================================
+       START
+    ================================= */
 
     if (document.readyState === "loading") {
 
