@@ -1012,106 +1012,117 @@
        APP CARD
     ================================= */
 
-    function createAppCard(app) {
+    /* =====================================
+   APP CARD
+===================================== */
 
-        const icon = app.icon_url
+function createAppCard(app) {
 
-            ? `
-                <img
-                    class="app-icon"
-                    src="${escapeHTML(app.icon_url)}"
-                    alt="${escapeHTML(app.name)}"
-                    loading="lazy"
-                >
-            `
+    const icon = app.icon_url
 
-            : `
-                <div class="app-icon app-icon-placeholder">
-                    M
-                </div>
-            `;
+        ? `
+            <img
+                class="app-icon"
+                src="${escapeHTML(app.icon_url)}"
+                alt="${escapeHTML(app.name)}"
+                loading="lazy"
+            >
+        `
 
-
-        let downloadButton;
-
-
-        if (app.download_url) {
-
-            downloadButton = `
-
-                <a
-                    class="app-download"
-                    href="${escapeHTML(app.download_url)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    ${escapeHTML(tr("downloads"))}
-                </a>
-
-            `;
-
-        } else {
-
-            downloadButton = `
-
-                <span class="app-version">
-                    ${escapeHTML(tr("comingSoon"))}
-                </span>
-
-            `;
-
-        }
+        : `
+            <div class="app-icon app-icon-placeholder">
+                M
+            </div>
+        `;
 
 
-        return `
-
-            <article class="app-card">
-
-                <div class="app-card-top">
-
-                    ${icon}
-
-                    <div class="app-info">
-
-                        <h3>
-                            ${escapeHTML(app.name)}
-                        </h3>
-
-                        <p>
-                            ★ ${Number(app.average_rating || 0).toFixed(1)}
-                            ·
-                            ${Number(app.downloads_count || 0).toLocaleString()}
-                        </p>
-
-                    </div>
-
-                </div>
+    let downloadButton;
 
 
-                <p class="app-description">
-                    ${escapeHTML(app.short_description || "")}
-                </p>
+    if (app.download_url) {
 
+        downloadButton = `
 
-                <div class="app-card-bottom">
+            <a
+                class="app-download"
+                href="${escapeHTML(app.download_url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                ${escapeHTML(tr("downloads"))}
+            </a>
 
-                    <span class="app-version">
+        `;
 
-                        ${escapeHTML(tr("version"))}
+    } else {
 
-                        ${escapeHTML(app.version || "-")}
+        downloadButton = `
 
-                    </span>
-
-                    ${downloadButton}
-
-                </div>
-
-            </article>
+            <span class="app-version">
+                ${escapeHTML(tr("comingSoon"))}
+            </span>
 
         `;
 
     }
+
+
+    return `
+
+        <article
+            class="app-card"
+            data-app-slug="${escapeHTML(app.slug)}"
+            role="link"
+            tabindex="0"
+            aria-label="${escapeHTML(app.name)}"
+            style="cursor:pointer;"
+        >
+
+            <div class="app-card-top">
+
+                ${icon}
+
+                <div class="app-info">
+
+                    <h3>
+                        ${escapeHTML(app.name)}
+                    </h3>
+
+                    <p>
+                        ★ ${Number(app.average_rating || 0).toFixed(1)}
+                        ·
+                        ${Number(app.downloads_count || 0).toLocaleString()}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <p class="app-description">
+                ${escapeHTML(app.short_description || "")}
+            </p>
+
+
+            <div class="app-card-bottom">
+
+                <span class="app-version">
+
+                    ${escapeHTML(tr("version"))}
+
+                    ${escapeHTML(app.version || "-")}
+
+                </span>
+
+                ${downloadButton}
+
+            </div>
+
+        </article>
+
+    `;
+
+}
 
 
     /* =================================
