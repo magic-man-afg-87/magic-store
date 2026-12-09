@@ -1,371 +1,155 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-
-<head>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="light"><head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Application | Magic Store</title>
 
-    <title>Application | Magic Store</title>
+<meta name="theme-color" content="#f5f6fa">
+<meta name="application-name" content="Magic Store">
 
-    <meta name="theme-color" content="#101522">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/app.css">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        body {
-            font-family: Tahoma, Arial, sans-serif;
-            background: #0c111b;
-            color: #f1f5f9;
-            min-height: 100vh;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+<script>
+    (function () {
+        var lang = localStorage.getItem("magic-language") || "en";
+        var theme = localStorage.getItem("magic-theme") || "light";
 
-        button {
-            font-family: inherit;
-        }
+        document.documentElement.lang = lang;
+        document.documentElement.dir =
+            lang === "fa" || lang === "ar" ? "rtl" : "ltr";
 
-        .header {
-            height: 68px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 7%;
-            background: #111827;
-            border-bottom: 1px solid #202b3d;
-        }
+        document.documentElement.setAttribute("data-theme", theme);
+    })();
+</script>
 
-        .brand {
-            font-size: 21px;
-            font-weight: bold;
-        }
+</head><body class="app-page"><main class="app-container">
 
-        .brand span {
-            color: #38bdf8;
-        }
+    <!-- HEADER -->
 
-        .back {
-            color: #aab7ca;
-            font-size: 14px;
-        }
+    <header class="app-header">
 
-        .back:hover {
-            color: #38bdf8;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: 55px auto;
-            padding: 0 20px;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 100px 20px;
-            color: #94a3b8;
-        }
-
-        .spinner {
-            width: 35px;
-            height: 35px;
-            border: 3px solid #263449;
-            border-top-color: #38bdf8;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin: 0 auto 20px;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .error {
-            display: none;
-            text-align: center;
-            padding: 70px 20px;
-        }
-
-        .error h2 {
-            margin-bottom: 12px;
-        }
-
-        .error p {
-            color: #94a3b8;
-            margin-bottom: 25px;
-        }
-
-        .retry {
-            background: #0284c7;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 9px;
-            color: white;
-            cursor: pointer;
-        }
-
-        .app-content {
-            display: none;
-        }
-
-        .app-card {
-            background: #141d2b;
-            border: 1px solid #263449;
-            border-radius: 20px;
-            padding: 32px;
-        }
-
-        .app-top {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .app-icon {
-            width: 115px;
-            height: 115px;
-            border-radius: 25px;
-            object-fit: cover;
-            background: #202c3e;
-            flex-shrink: 0;
-        }
-
-        .app-title {
-            font-size: 27px;
-            margin-bottom: 12px;
-        }
-
-        .developer {
-            color: #94a3b8;
-            font-size: 14px;
-            margin-bottom: 13px;
-        }
-
-        .category {
-            display: inline-block;
-            background: #123047;
-            color: #38bdf8;
-            padding: 6px 12px;
-            border-radius: 7px;
-            font-size: 12px;
-        }
-
-        .download-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 53px;
-            margin-top: 30px;
-            border-radius: 11px;
-            background: #0284c7;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .download-button:hover {
-            background: #0369a1;
-            transform: translateY(-2px);
-        }
-
-        .download-button.disabled {
-            background: #344155;
-            pointer-events: none;
-            opacity: 0.7;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .stat {
-            background: #1b2738;
-            padding: 17px 12px;
-            border-radius: 11px;
-            text-align: center;
-        }
-
-        .stat-label {
-            color: #94a3b8;
-            font-size: 12px;
-            margin-bottom: 9px;
-        }
-
-        .stat-value {
-            font-size: 15px;
-            font-weight: bold;
-        }
-
-        .section {
-            margin-top: 30px;
-            background: #141d2b;
-            border: 1px solid #263449;
-            border-radius: 17px;
-            padding: 25px;
-        }
-
-        .section-title {
-            font-size: 18px;
-            margin-bottom: 18px;
-        }
-
-        .description {
-            color: #aab7ca;
-            line-height: 2.2;
-            font-size: 14px;
-            white-space: pre-line;
-            overflow-wrap: anywhere;
-        }
-
-        .footer {
-            text-align: center;
-            color: #64748b;
-            font-size: 12px;
-            padding: 35px 15px;
-        }
-
-        @media(max-width:600px) {
-
-            .header {
-                padding: 0 18px;
-            }
-
-            .container {
-                margin: 25px auto;
-                padding: 0 13px;
-            }
-
-            .app-card {
-                padding: 22px 17px;
-            }
-
-            .app-top {
-                gap: 15px;
-            }
-
-            .app-icon {
-                width: 85px;
-                height: 85px;
-                border-radius: 19px;
-            }
-
-            .app-title {
-                font-size: 20px;
-            }
-
-            .developer {
-                font-size: 12px;
-            }
-
-            .stats {
-                gap: 8px;
-            }
-
-            .stat {
-                padding: 14px 5px;
-            }
-
-            .stat-label {
-                font-size: 11px;
-            }
-
-            .stat-value {
-                font-size: 13px;
-            }
-
-            .section {
-                padding: 20px 17px;
-            }
-
-        }
-
-    </style>
-</head>
-
-<body>
-
-    <header class="header">
-
-        <a href="/" class="brand">
-            Magic<span>Store</span>
+        <a href="index.html" class="app-logo">
+            <span class="app-logo-icon">M</span>
+            <span>Magic<span>Store</span></span>
         </a>
 
-        <a href="/" class="back">
-            بازگشت به فروشگاه ←
-        </a>
+        <div class="app-header-actions">
+
+            <a href="index.html" class="app-back" data-app="back">
+                Back to Store
+            </a>
+
+            <div class="app-settings">
+
+                <button id="appLanguageToggle"
+                    class="app-icon-button"
+                    type="button"
+                    aria-label="Change language">
+
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"></path>
+                    </svg>
+
+                </button>
+
+                <div id="appLanguageMenu" class="app-language-menu">
+
+                    <button type="button" data-lang="en">English</button>
+                    <button type="button" data-lang="fa">فارسی</button>
+                    <button type="button" data-lang="ar">العربية</button>
+                    <button type="button" data-lang="de">Deutsch</button>
+
+                </div>
+
+            </div>
+
+            <button id="appThemeToggle"
+                class="app-icon-button"
+                type="button"
+                aria-label="Toggle theme">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12z"></path>
+                </svg>
+
+            </button>
+
+        </div>
 
     </header>
 
 
-    <main class="container">
+    <!-- MAIN -->
+
+    <div class="app-main">
 
         <!-- LOADING -->
 
-        <div class="loading" id="loading">
+        <div class="app-loading" id="loading">
 
-            <div class="spinner"></div>
+            <div class="app-spinner"></div>
 
-            در حال دریافت اطلاعات برنامه...
+            <p data-app="loading">
+                Loading application information...
+            </p>
 
         </div>
 
 
         <!-- ERROR -->
 
-        <div class="error" id="error">
+        <div class="app-error" id="error">
 
-            <h2>برنامه پیدا نشد!</h2>
+            <div class="app-error-icon">!</div>
+
+            <h2 data-app="notFound">
+                Application Not Found
+            </h2>
 
             <p id="errorMessage">
-                دریافت اطلاعات برنامه با مشکل مواجه شد.
+                Unable to load application information.
             </p>
 
-            <button class="retry" onclick="loadApp()">
-                تلاش مجدد
+            <button class="app-retry"
+                id="retryButton"
+                type="button"
+                data-app="retry">
+
+                Try Again
+
             </button>
 
         </div>
 
 
-        <!-- APP CONTENT -->
+        <!-- APPLICATION -->
 
         <div class="app-content" id="appContent">
-
 
             <div class="app-card">
 
                 <div class="app-top">
 
-                    <img
-                        id="appIcon"
+                    <img id="appIcon"
                         class="app-icon"
                         src=""
-                        alt="Application Icon"
-                    >
+                        alt="Application Icon">
 
-                    <div>
+                    <div class="app-heading">
 
                         <h1 class="app-title" id="appName"></h1>
 
-                        <div class="developer" id="developer">
-                            سازنده: نامشخص
+                        <div class="app-developer" id="developer">
+                            Developer: Unknown
                         </div>
 
-                        <span class="category" id="category">
-                            برنامه
+                        <span class="app-category" id="category">
+                            Application
                         </span>
 
                     </div>
@@ -373,403 +157,106 @@
                 </div>
 
 
-                <div class="stats">
+                <!-- STATS -->
 
-                    <div class="stat">
+                <div class="app-stats">
 
-                        <div class="stat-label">
-                            حجم برنامه
+                    <div class="app-stat">
+
+                        <div class="app-stat-label" data-app="size">
+                            Application Size
                         </div>
 
-                        <div class="stat-value" id="appSize">
-                            -
-                        </div>
+                        <div class="app-stat-value" id="appSize">-</div>
 
                     </div>
 
+                    <div class="app-stat">
 
-                    <div class="stat">
-
-                        <div class="stat-label">
-                            نسخه
+                        <div class="app-stat-label" data-app="version">
+                            Version
                         </div>
 
-                        <div class="stat-value" id="appVersion">
-                            -
-                        </div>
+                        <div class="app-stat-value" id="appVersion">-</div>
 
                     </div>
 
+                    <div class="app-stat">
 
-                    <div class="stat">
-
-                        <div class="stat-label">
-                            تعداد دانلود
+                        <div class="app-stat-label" data-app="downloads">
+                            Downloads
                         </div>
 
-                        <div class="stat-value" id="appDownloads">
-                            -
-                        </div>
+                        <div class="app-stat-value" id="appDownloads">-</div>
 
                     </div>
 
                 </div>
 
 
-                <a
-                    href="#"
-                    class="download-button"
+                <!-- DOWNLOAD -->
+
+                <a href="#"
+                    class="app-download"
                     id="downloadButton"
                     target="_blank"
                     rel="noopener noreferrer"
-                >
-                    دانلود برنامه
+                    data-app="download">
+
+                    Download Application
+
                 </a>
 
             </div>
 
 
-            <section class="section">
+            <!-- DESCRIPTION -->
 
-                <h2 class="section-title">
-                    درباره برنامه
+            <section class="app-section">
+
+                <h2 class="app-section-title" data-app="about">
+                    About Application
                 </h2>
 
-                <p class="description" id="appDescription"></p>
+                <p class="app-description" id="appDescription"></p>
 
             </section>
 
 
-            <section class="section">
+            <!-- INFORMATION -->
 
-                <h2 class="section-title">
-                    اطلاعات برنامه
+            <section class="app-section">
+
+                <h2 class="app-section-title" data-app="information">
+                    Application Information
                 </h2>
 
-                <p class="description" id="appInfo"></p>
+                <p class="app-description" id="appInfo"></p>
 
             </section>
-
 
         </div>
 
-    </main>
+    </div>
 
 
-    <footer class="footer">
+    <!-- FOOTER -->
 
-        Magic Store · Digital World
+    <footer class="app-footer">
+
+        <span>© 2026 Magic Store</span>
+
+        <span data-app="footer">
+            Your digital world starts here.
+        </span>
 
     </footer>
 
+</main>
 
-    <script>
 
-        // =====================================
-        // API CONFIGURATION
-        // =====================================
-
-        const API_BASE_URL =
-            "https://magic-store-api.magic-man-afg-87.workers.dev";
-
-
-        // =====================================
-        // ELEMENTS
-        // =====================================
-
-        const loading = document.getElementById("loading");
-
-        const errorBox = document.getElementById("error");
-
-        const errorMessage = document.getElementById("errorMessage");
-
-        const appContent = document.getElementById("appContent");
-
-
-        // =====================================
-        // HELPERS
-        // =====================================
-
-        function setText(id, value) {
-
-            document.getElementById(id).textContent =
-                value || "-";
-
-        }
-
-
-        function formatSize(size) {
-
-            if (size === null || size === undefined || size === "") {
-                return "نامشخص";
-            }
-
-            return size + " MB";
-
-        }
-
-
-        function formatNumber(number) {
-
-            return Number(number || 0).toLocaleString("fa-IR");
-
-        }
-
-
-        function validDownloadURL(url) {
-
-            if (!url) return null;
-
-            try {
-
-                const parsed = new URL(url);
-
-                if (
-                    parsed.protocol !== "https:" &&
-                    parsed.protocol !== "http:"
-                ) {
-                    return null;
-                }
-
-                return parsed.href;
-
-            } catch {
-
-                return null;
-
-            }
-
-        }
-
-
-        // =====================================
-        // GET SLUG
-        // =====================================
-
-        function getAppSlug() {
-
-            const params = new URLSearchParams(
-                window.location.search
-            );
-
-            return params.get("slug");
-
-        }
-
-
-        // =====================================
-        // LOAD APP
-        // =====================================
-
-        async function loadApp() {
-
-            loading.style.display = "block";
-
-            errorBox.style.display = "none";
-
-            appContent.style.display = "none";
-
-
-            const slug = getAppSlug();
-
-
-            if (!slug) {
-
-                showError("شناسه برنامه مشخص نشده است.");
-
-                return;
-
-            }
-
-
-            try {
-
-                const url =
-                    API_BASE_URL +
-                    "/api/apps/" +
-                    encodeURIComponent(slug);
-
-
-                const response = await fetch(url, {
-                    method: "GET"
-                });
-
-
-                const data = await response.json();
-
-
-                if (!response.ok || !data.success || !data.app) {
-
-                    throw new Error(
-                        data.message || "برنامه پیدا نشد."
-                    );
-
-                }
-
-
-                renderApp(data.app);
-
-
-            } catch (error) {
-
-                console.error("App Loading Error:", error);
-
-                showError(
-                    error.message || "خطا در ارتباط با سرور"
-                );
-
-            }
-
-        }
-
-
-        // =====================================
-        // RENDER APP
-        // =====================================
-
-        function renderApp(app) {
-
-            setText("appName", app.name);
-
-            setText(
-                "developer",
-                "سازنده: " + (app.developer_name || "نامشخص")
-            );
-
-            setText(
-                "category",
-                app.category_name || "برنامه"
-            );
-
-            setText(
-                "appSize",
-                formatSize(app.size_mb)
-            );
-
-            setText(
-                "appVersion",
-                app.version || "نامشخص"
-            );
-
-            setText(
-                "appDownloads",
-                formatNumber(app.downloads_count)
-            );
-
-
-            // ICON
-
-            const icon = document.getElementById("appIcon");
-
-            icon.src = app.icon_url || "";
-
-            icon.onerror = function() {
-
-                this.onerror = null;
-
-                this.src =
-                    "data:image/svg+xml," +
-                    encodeURIComponent(
-                        '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" rx="20" fill="#263449"/><text x="50%" y="55%" text-anchor="middle" fill="#38bdf8" font-size="35">M</text></svg>'
-                    );
-
-            };
-
-
-            // DESCRIPTION
-
-            const description =
-                app.description ||
-                app.short_description ||
-                "توضیحاتی برای این برنامه ثبت نشده است.";
-
-            setText("appDescription", description);
-
-
-            // APP INFO
-
-            const info = [];
-
-            if (app.package_name) {
-                info.push("شناسه برنامه: " + app.package_name);
-            }
-
-            if (app.short_description) {
-                info.push("توضیحات کوتاه: " + app.short_description);
-            }
-
-            setText(
-                "appInfo",
-                info.length ? info.join("\n\n") : "اطلاعات بیشتری ثبت نشده است."
-            );
-
-
-            // DOWNLOAD BUTTON
-
-            const downloadButton =
-                document.getElementById("downloadButton");
-
-            const downloadURL =
-                validDownloadURL(app.download_url);
-
-
-            if (downloadURL) {
-
-                downloadButton.href = downloadURL;
-
-                downloadButton.classList.remove("disabled");
-
-            } else {
-
-                downloadButton.removeAttribute("href");
-
-                downloadButton.classList.add("disabled");
-
-                downloadButton.textContent =
-                    "لینک دانلود موجود نیست";
-
-            }
-
-
-            // PAGE TITLE
-
-            document.title =
-                app.name + " | Magic Store";
-
-
-            loading.style.display = "none";
-
-            errorBox.style.display = "none";
-
-            appContent.style.display = "block";
-
-        }
-
-
-        // =====================================
-        // ERROR
-        // =====================================
-
-        function showError(message) {
-
-            loading.style.display = "none";
-
-            appContent.style.display = "none";
-
-            errorBox.style.display = "block";
-
-            errorMessage.textContent = message;
-
-        }
-
-
-        // =====================================
-        // START
-        // =====================================
-
-        loadApp();
-
-    </script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
 
 </body>
 </html>
