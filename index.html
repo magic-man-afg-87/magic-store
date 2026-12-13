@@ -2,53 +2,70 @@
 <html lang="fa" dir="rtl" data-theme="light">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="page.title">Magic Store | فروشگاه دیجیتال</title>
 
-<title>Magic Store | فروشگاه دیجیتال</title>
+    <meta
+        name="description"
+        content="دانلود اپلیکیشن‌ها، بازی‌ها و کشف فیلم‌ها در مجیک استور"
+        data-i18n-content="page.description"
+    >
 
-<meta name="description" content="دانلود اپلیکیشن‌ها، بازی‌ها و کشف فیلم‌ها در مجیک استور">
+    <meta name="application-name" content="Magic Store">
+    <meta name="theme-color" content="#F5F7FA">
 
-<!-- SITE IDENTITY -->
-<meta name="application-name" content="Magic Store">
-<meta property="og:site_name" content="Magic Store">
-<meta property="og:title" content="Magic Store | فروشگاه دیجیتال">
-<meta property="og:description" content="دانلود اپلیکیشن‌ها، بازی‌ها و کشف فیلم‌ها در مجیک استور">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://magic--store.pages.dev/">
+    <meta property="og:site_name" content="Magic Store">
 
-<!-- GOOGLE SITE NAME -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Magic Store",
-  "alternateName": "Magic-Store",
-  "url": "https://magic--store.pages.dev/"
-}
-</script>
+    <meta
+        property="og:title"
+        content="Magic Store | فروشگاه دیجیتال"
+        data-i18n-content="page.title"
+    >
 
-<meta name="theme-color" content="#F5F7FA">
+    <meta
+        property="og:description"
+        content="دانلود اپلیکیشن‌ها، بازی‌ها و کشف فیلم‌ها در مجیک استور"
+        data-i18n-content="page.description"
+    >
 
-<link rel="manifest" href="manifest.json">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://magic--store.pages.dev/">
 
-<link rel="stylesheet" href="css/main.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Magic Store",
+        "alternateName": "Magic-Store",
+        "url": "https://magic--store.pages.dev/"
+    }
+    </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/main.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 </head>
 
 <body>
 
-<!-- SPLASH -->
+<!-- =====================================
+     SPLASH
+===================================== -->
 
 <div class="splash-screen" id="splashScreen">
 
-    <div class="splash-logo">M</div>
+    <div class="splash-logo">
+     <img src="assets/images/logo.png"/>
+    </div>
 
     <div class="splash-brand">
         Magic<span>Store</span>
@@ -59,43 +76,63 @@
 </div>
 
 
-<!-- HEADER -->
+<!-- =====================================
+     HEADER
+===================================== -->
 
 <header class="header">
 
     <div class="header-inner">
 
-        <a href="#home" class="brand" data-page-link="home">
-
-            <span class="brand-icon">M</span>
-
-            <span>
-                Magic<span class="brand-highlight">Store</span>
+        <a
+            href="#home"
+            class="brand"
+            data-page-link="home"
+            aria-label="Magic Store"
+        >
+            <span class="brand-icon">
+             <img src="assets/images/logo.png"/>
             </span>
-
+         
         </a>
 
 
-        <nav class="desktop-nav">
+        <!-- DESKTOP NAV -->
 
-            <a href="#home" data-page-link="home" data-i18n="nav.home">
-                خانه
-            </a>
+        <nav
+            class="desktop-nav"
+            aria-label="Main navigation"
+            data-i18n-aria="accessibility.mainNavigation"
+        >
 
-            <a href="#apps" data-page-link="apps" data-i18n="nav.apps">
-                اپلیکیشن‌ها
-            </a>
+            <a
+                href="#home"
+                data-page-link="home"
+                data-i18n="nav.home"
+            >خانه</a>
 
-            <a href="#movies" data-page-link="movies" data-i18n="nav.movies">
-                فیلم‌ها
-            </a>
+            <a
+                href="#apps"
+                data-page-link="apps"
+                data-i18n="nav.apps"
+            >محصولات</a>
 
-            <a href="#account" data-page-link="account" data-i18n="nav.account">
-                اکانت
-            </a>
+            <a
+                href="#movies"
+                data-page-link="movies"
+                data-i18n="nav.movies"
+            >ابزارها</a>
+
+            <a
+                href="#account"
+                data-page-link="account"
+                data-i18n="nav.account"
+            >حساب</a>
 
         </nav>
 
+
+        <!-- HEADER ACTIONS -->
 
         <div class="header-actions">
 
@@ -103,20 +140,37 @@
 
             <div class="language-wrapper">
 
-                <button class="language-btn" id="languageToggle">
+                <button
+                    class="language-btn"
+                    id="languageToggle"
+                    type="button"
+                    aria-label="انتخاب زبان"
+                    aria-expanded="false"
+                    aria-controls="languageMenu"
+                    data-i18n-aria="accessibility.language"
+                >
 
                     <span id="currentLanguage">FA</span>
 
-                    <span>⌄</span>
+                    <span
+                        class="language-arrow"
+                        aria-hidden="true"
+                    >●</span>
 
                 </button>
 
-                <div class="language-menu" id="languageMenu">
 
-                    <button data-lang="fa">فارسی</button>
-                    <button data-lang="en">English</button>
-                    <button data-lang="ar">العربية</button>
-                    <button data-lang="de">Deutsch</button>
+                <div
+                    class="language-menu"
+                    id="languageMenu"
+                    aria-label="زبان‌ها"
+                    data-i18n-aria="accessibility.languages"
+                >
+
+                    <button type="button" data-lang="fa">فارسی</button>
+                    <button type="button" data-lang="en">English</button>
+                    <button type="button" data-lang="ar">العربية</button>
+                    <button type="button" data-lang="de">Deutsch</button>
 
                 </div>
 
@@ -125,20 +179,33 @@
 
             <!-- THEME -->
 
-            <button class="icon-btn" id="themeToggle" aria-label="Theme">
+            <button
+                class="icon-btn"
+                id="themeToggle"
+                type="button"
+                aria-label="تغییر پوسته"
+                aria-pressed="false"
+                data-i18n-aria="accessibility.theme"
+            >
 
-                <svg viewBox="0 0 24 24">
-
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12z"/>
-
                 </svg>
 
             </button>
 
 
-            <!-- MENU -->
+            <!-- MOBILE MENU -->
 
-            <button class="menu-toggle" id="menuToggle">
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="باز کردن منو"
+                aria-expanded="false"
+                aria-controls="mobileMenu"
+                data-i18n-aria="accessibility.openMenu"
+            >
 
                 <span></span>
                 <span></span>
@@ -155,82 +222,220 @@
 
     <div class="mobile-menu" id="mobileMenu">
 
-        <a href="#home" data-page-link="home">خانه</a>
+        <div class="mobile-menu-header">
 
-        <a href="#apps" data-page-link="apps">اپلیکیشن‌ها</a>
+            <div class="mobile-menu-brand">
 
-        <a href="#movies" data-page-link="movies">فیلم‌ها</a>
+                <span class="brand-icon">M</span>
 
-        <a href="#account" data-page-link="account">اکانت</a>
+                <span>
+                    Magic<span class="brand-highlight">Store</span>
+                </span>
+
+            </div>
+
+            <span
+                class="menu-version"
+                data-i18n="menu.version"
+            >DIGITAL STORE</span>
+
+        </div>
+
+
+        <!-- MOBILE LINKS -->
+
+        <nav
+            class="mobile-menu-links"
+            aria-label="Mobile navigation"
+            data-i18n-aria="accessibility.mobileNavigation"
+        >
+
+            <a href="#home" data-page-link="home">
+
+                <span class="menu-link-icon" aria-hidden="true">⌂</span>
+
+                <span data-i18n="nav.home">خانه</span>
+
+                <span class="menu-link-arrow" aria-hidden="true">‹</span>
+
+            </a>
+
+
+            <a href="#apps" data-page-link="apps">
+
+                <span class="menu-link-icon" aria-hidden="true">▦</span>
+
+                <span data-i18n="nav.apps">محصولات</span>
+
+                <span class="menu-link-arrow" aria-hidden="true">‹</span>
+
+            </a>
+
+
+            <a href="#movies" data-page-link="movies">
+
+                <span class="menu-link-icon" aria-hidden="true">▶</span>
+
+                <span data-i18n="nav.movies">ابزارها</span>
+
+                <span class="menu-link-arrow" aria-hidden="true">‹</span>
+
+            </a>
+
+
+            <a href="#account" data-page-link="account">
+
+                <span class="menu-link-icon" aria-hidden="true">♙</span>
+
+                <span data-i18n="nav.account">حساب</span>
+
+                <span class="menu-link-arrow" aria-hidden="true">‹</span>
+
+            </a>
+
+        </nav>
+
 
         <div class="menu-divider"></div>
 
-        <button id="installButton" class="menu-item">
 
-            <span>＋</span>
-            نصب مجیک استور
+        <!-- MOBILE TOOLS -->
 
-        </button>
+        <div class="mobile-menu-tools">
 
-        <button id="shortcutButton" class="menu-item">
+            <button
+                id="installButton"
+                class="menu-item"
+                type="button"
+            >
 
-            <span>⌂</span>
-            ساخت میانبر
+                <span class="menu-tool-icon" aria-hidden="true">＋</span>
 
-        </button>
+                <span data-i18n="install">نصب مجیک استور</span>
 
-        <a href="about.html" class="menu-item">
-            درباره ما
-        </a>
+            </button>
 
-        <a href="contact.html" class="menu-item">
-            تماس با ما
-        </a>
 
-        <a href="privacy.html" class="menu-item">
-            حریم خصوصی
-        </a>
+            <button
+                id="shortcutButton"
+                class="menu-item"
+                type="button"
+            >
+
+                <span class="menu-tool-icon" aria-hidden="true">⌂</span>
+
+                <span data-i18n="shortcut">ساخت میانبر</span>
+
+            </button>
+
+        </div>
+
+
+        <div class="menu-divider"></div>
+
+
+        <!-- MOBILE FOOTER -->
+
+        <div class="mobile-menu-footer">
+
+            <a href="about.html" data-i18n="footer.about">
+                درباره ما
+            </a>
+
+            <a href="contact.html" data-i18n="footer.contact">
+                تماس با ما
+            </a>
+
+            <a href="privacy.html" data-i18n="footer.privacy">
+                حریم خصوصی
+            </a>
+
+        </div>
 
     </div>
 
 </header>
 
 
-<!-- MAIN -->
+<!-- =====================================
+     MENU BACKDROP
+===================================== -->
+
+<div
+    class="menu-backdrop"
+    id="menuBackdrop"
+    aria-hidden="true"
+></div>
+
+
+<!-- =====================================
+     MAIN
+===================================== -->
 
 <main class="container">
 
 
-    <!-- HOME SECTION -->
+    <!-- =================================
+         HOME
+    ================================== -->
 
-    <section class="page-section active" id="page-home">
+    <section
+        class="page-section active"
+        id="page-home"
+        aria-label="Home"
+        data-i18n-aria="page.home"
+    >
+
+
+        <!-- HERO -->
 
         <div class="hero">
 
             <div class="hero-content">
 
-                <span class="eyebrow">
-                    MAGIC STORE
-                </span>
+                <span class="eyebrow">MAGIC STORE</span>
+
 
                 <h1>
-                    دنیای دیجیتال<br>
-                    <span>در دستان تو</span>
+
+                    <span data-i18n="hero.title">
+                        دنیای دیجیتال
+                    </span>
+
+                    <br>
+
+                    <span data-i18n="hero.subtitle">
+                        در دستان تو
+                    </span>
+
                 </h1>
 
-                <p>
+
+                <p data-i18n="hero.description">
                     اپلیکیشن‌ها، بازی‌ها و سرگرمی‌های مورد علاقه‌ات
                     را در یک مکان پیدا کن.
                 </p>
 
+
                 <div class="hero-actions">
 
-                    <button class="btn-primary" data-page-link="apps">
-                        کشف اپلیکیشن‌ها
+                    <button
+                        class="btn-primary"
+                        type="button"
+                        data-page-link="apps"
+                        data-i18n="hero.discoverApps"
+                    >
+                        کشف محصولات
                     </button>
 
-                    <button class="btn-secondary" data-page-link="movies">
-                        تماشای فیلم‌ها
+
+                    <button
+                        class="btn-secondary"
+                        type="button"
+                        data-page-link="movies"
+                        data-i18n="hero.watchMovies"
+                    >
+                        مشاهده ابزارها
                     </button>
 
                 </div>
@@ -238,9 +443,12 @@
             </div>
 
 
+            <!-- HERO VISUAL -->
+
             <div class="hero-visual">
 
                 <div class="hero-circle"></div>
+
 
                 <div class="hero-card card-one">
 
@@ -252,6 +460,7 @@
                     </div>
 
                 </div>
+
 
                 <div class="hero-card card-two">
 
@@ -273,24 +482,33 @@
 
         <div class="search-section">
 
-            <form class="search-box" id="searchForm">
+            <form
+                class="search-box"
+                id="searchForm"
+                role="search"
+            >
 
-                <svg viewBox="0 0 24 24">
-
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>
                     <path d="m16 16 5 5"></path>
-
                 </svg>
+
 
                 <input
                     type="search"
                     id="searchInput"
-                    placeholder="جستجوی اپلیکیشن..."
+                    placeholder="جستجوی محصولات..."
+                    data-i18n-placeholder="searchPlaceholder"
+                    aria-label="جستجوی محصولات"
+                    data-i18n-aria="search"
+                    autocomplete="off"
                 >
 
-                <button type="submit">
-                    جستجو
-                </button>
+
+                <button
+                    type="submit"
+                    data-i18n="search"
+                >جستجو</button>
 
             </form>
 
@@ -304,51 +522,87 @@
             <div class="section-heading">
 
                 <div>
-                    <span class="section-label">EXPLORE</span>
-                    <h2>دسته‌بندی‌ها</h2>
+
+                    <span
+                        class="section-label"
+                        data-i18n="label.explore"
+                    >EXPLORE</span>
+
+                    <h2 data-i18n="categories">
+                        دسته‌بندی‌ها
+                    </h2>
+
                 </div>
 
-                <button class="view-all" data-page-link="apps">
-                    مشاهده همه ←
+
+                <button
+                    class="view-all"
+                    type="button"
+                    data-page-link="apps"
+                >
+
+                    <span data-i18n="viewAll">مشاهده همه</span>
+
+                    <span aria-hidden="true">←</span>
+
                 </button>
 
             </div>
 
+
             <div class="category-grid" id="categoryGrid">
 
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
 
             </div>
 
         </section>
 
 
-        <!-- POPULAR APPS -->
+        <!-- POPULAR -->
 
         <section class="section">
 
             <div class="section-heading">
 
                 <div>
-                    <span class="section-label">TRENDING</span>
-                    <h2>اپلیکیشن‌های محبوب</h2>
+
+                    <span
+                        class="section-label"
+                        data-i18n="label.trending"
+                    >TRENDING</span>
+
+                    <h2 data-i18n="popular">
+                        محصولات محبوب
+                    </h2>
+
                 </div>
 
-                <button class="view-all" data-page-link="apps">
-                    مشاهده همه ←
+
+                <button
+                    class="view-all"
+                    type="button"
+                    data-page-link="apps"
+                >
+
+                    <span data-i18n="viewAll">مشاهده همه</span>
+
+                    <span aria-hidden="true">←</span>
+
                 </button>
 
             </div>
 
+
             <div class="app-grid" id="popularApps">
 
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
 
             </div>
 
@@ -362,18 +616,27 @@
             <div class="section-heading">
 
                 <div>
-                    <span class="section-label">JUST ARRIVED</span>
-                    <h2>تازه‌ترین برنامه‌ها</h2>
+
+                    <span
+                        class="section-label"
+                        data-i18n="label.latest"
+                    >JUST ARRIVED</span>
+
+                    <h2 data-i18n="latest">
+                        تازه‌ترین محصولات
+                    </h2>
+
                 </div>
 
             </div>
 
+
             <div class="app-grid" id="latestApps">
 
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
-                <div class="loading-card"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
+                <div class="loading-card" aria-hidden="true"></div>
 
             </div>
 
@@ -383,122 +646,202 @@
 
 
 
-    <!-- APPS SECTION -->
+    <!-- =================================
+         APPS
+    ================================== -->
 
-    <section class="page-section" id="page-apps">
+    <section
+        class="page-section"
+        id="page-apps"
+        aria-label="Products"
+        data-i18n-aria="page.products"
+    >
 
         <div class="page-heading">
 
-            <span class="section-label">APPLICATIONS</span>
+            <span
+                class="section-label"
+                data-i18n="label.applications"
+            >APPLICATIONS</span>
 
-            <h1>اپلیکیشن‌ها</h1>
+            <h1 data-i18n="apps.title">
+                محصولات
+            </h1>
 
-            <p>
-                برنامه‌های مورد نیازت را پیدا و دانلود کن.
+            <p data-i18n="apps.description">
+                محصولات مورد نیازت را پیدا و دانلود کن.
             </p>
 
         </div>
 
 
+        <!-- SEARCH -->
+
         <div class="search-box apps-search">
 
-            <svg viewBox="0 0 24 24">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
                 <path d="m16 16 5 5"></path>
             </svg>
 
+
             <input
                 type="search"
                 id="appsSearchInput"
-                placeholder="جستجو در اپلیکیشن‌ها..."
+                placeholder="جستجو در محصولات..."
+                data-i18n-placeholder="search.appsPlaceholder"
+                aria-label="جستجو در محصولات"
+                data-i18n-aria="search.apps"
+                autocomplete="off"
             >
 
         </div>
 
 
-        <div class="category-filter" id="categoryFilter">
+        <!-- CATEGORY FILTER -->
 
-            <button class="filter-chip active" data-category="all">
-                همه
-            </button>
+        <div
+            class="category-filter"
+            id="categoryFilter"
+            aria-label="فیلتر دسته‌بندی"
+            data-i18n-aria="accessibility.categoryFilter"
+        >
+
+            <button
+                class="filter-chip active"
+                type="button"
+                data-category="all"
+                data-i18n="all"
+                aria-pressed="true"
+            >همه</button>
 
         </div>
 
+
+        <!-- APPS GRID -->
 
         <div class="app-grid apps-page-grid" id="allApps">
 
-            <div class="loading-card"></div>
-            <div class="loading-card"></div>
-            <div class="loading-card"></div>
-            <div class="loading-card"></div>
+            <div class="loading-card" aria-hidden="true"></div>
+            <div class="loading-card" aria-hidden="true"></div>
+            <div class="loading-card" aria-hidden="true"></div>
+            <div class="loading-card" aria-hidden="true"></div>
 
         </div>
 
-        <div class="empty-state hidden" id="appsEmpty">
-            <div>⌕</div>
-            <h3>برنامه‌ای پیدا نشد</h3>
-            <p>عبارت دیگری را امتحان کن.</p>
+
+        <!-- EMPTY STATE -->
+
+        <div
+            class="empty-state hidden"
+            id="appsEmpty"
+            role="status"
+        >
+
+            <div aria-hidden="true">⌕</div>
+
+            <h3 data-i18n="apps.emptyTitle">
+                محصولی پیدا نشد
+            </h3>
+
+            <p data-i18n="apps.emptyDescription">
+                عبارت دیگری را امتحان کن.
+            </p>
+
         </div>
 
     </section>
 
 
 
-    <!-- MOVIES SECTION -->
+    <!-- =================================
+         MOVIES / TOOLS
+    ================================== -->
 
-    <section class="page-section" id="page-movies">
+    <section
+        class="page-section"
+        id="page-movies"
+        aria-label="Tools"
+        data-i18n-aria="page.tools"
+    >
 
         <div class="page-heading">
 
-            <span class="section-label">MOVIE WORLD</span>
+            <span
+                class="section-label"
+                data-i18n="label.movieWorld"
+            >TOOL WORLD</span>
 
-            <h1>دنیای فیلم‌ها</h1>
+            <h1 data-i18n="movies.title">
+                دنیای ابزارها
+            </h1>
 
-            <p>
-                فیلم‌ها و آثار سینمایی مورد علاقه‌ات را کشف کن.
+            <p data-i18n="movies.description">
+                ابزارهای کاربردی و مورد نیازت را کشف کن.
             </p>
 
         </div>
 
 
+        <!-- MOVIE HERO -->
+
         <div class="movie-hero">
 
             <div class="movie-hero-content">
 
-                <span>COMING SOON</span>
+                <span data-i18n="comingSoon">
+                    COMING SOON
+                </span>
 
-                <h2>به‌زودی در Magic Store</h2>
+                <h2 data-i18n="movies.comingSoonTitle">
+                    به‌زودی در Magic Store
+                </h2>
 
-                <p>
-                    بخش فیلم‌ها در حال آماده‌سازی است.
-                    به‌زودی می‌توانی فیلم‌ها را اینجا کشف کنی.
+                <p data-i18n="movies.comingSoonDescription">
+                    بخش ابزارها در حال آماده‌سازی است.
+                    به‌زودی می‌توانی ابزارها را اینجا کشف کنی.
                 </p>
 
             </div>
 
-            <div class="movie-symbol">▶</div>
+
+            <div class="movie-symbol" aria-hidden="true">▶</div>
 
         </div>
 
 
+        <!-- SELECTED TOOLS -->
+
         <div class="section-heading movie-heading">
 
             <div>
-                <span class="section-label">CINEMA</span>
-                <h2>فیلم‌های منتخب</h2>
+
+                <span
+                    class="section-label"
+                    data-i18n="label.cinema"
+                >DISCOVER</span>
+
+                <h2 data-i18n="movies.selected">
+                    ابزارهای منتخب
+                </h2>
+
             </div>
 
         </div>
 
 
+        <!-- EMPTY STATE -->
+
         <div class="empty-state">
 
-            <div>🎬</div>
+            <div aria-hidden="true">🎬</div>
 
-            <h3>هنوز فیلمی اضافه نشده</h3>
+            <h3 data-i18n="movies.emptyTitle">
+                هنوز ابزاری اضافه نشده
+            </h3>
 
-            <p>
-                پس از راه‌اندازی سرویس فیلم‌ها،
+            <p data-i18n="movies.emptyDescription">
+                پس از راه‌اندازی سرویس ابزارها،
                 محتوا در این قسمت نمایش داده می‌شود.
             </p>
 
@@ -508,17 +851,29 @@
 
 
 
-    <!-- ACCOUNT SECTION -->
+    <!-- =================================
+         ACCOUNT
+    ================================== -->
 
-    <section class="page-section" id="page-account">
+    <section
+        class="page-section"
+        id="page-account"
+        aria-label="Account"
+        data-i18n-aria="page.account"
+    >
 
         <div class="page-heading">
 
-            <span class="section-label">YOUR ACCOUNT</span>
+            <span
+                class="section-label"
+                data-i18n="label.account"
+            >YOUR ACCOUNT</span>
 
-            <h1>حساب کاربری</h1>
+            <h1 data-i18n="account.title">
+                حساب کاربری
+            </h1>
 
-            <p>
+            <p data-i18n="account.description">
                 حساب Magic Store خود را مدیریت کن.
             </p>
 
@@ -531,22 +886,30 @@
 
             <div class="account-avatar">M</div>
 
-            <h2>به Magic Store خوش آمدی</h2>
+            <h2 data-i18n="account.welcome">
+                به Magic Store خوش آمدی
+            </h2>
 
-            <p>
+            <p data-i18n="account.loginDescription">
                 برای دسترسی به امکانات حساب کاربری وارد شو
                 یا یک حساب جدید بساز.
             </p>
 
+
             <div class="account-actions">
 
-                <a href="login.html" class="btn-primary">
-                    ورود به حساب
-                </a>
+                <a
+                    href="login.html"
+                    class="btn-primary"
+                    data-i18n="login"
+                >ورود به حساب</a>
 
-                <a href="register.html" class="btn-secondary">
-                    ساخت حساب
-                </a>
+
+                <a
+                    href="register.html"
+                    class="btn-secondary"
+                    data-i18n="register"
+                >ساخت حساب</a>
 
             </div>
 
@@ -563,27 +926,46 @@
 
             <p id="accountEmail">email@example.com</p>
 
+
             <div class="account-info">
 
                 <div>
-                    <span>شناسه کاربری</span>
+
+                    <span data-i18n="account.userId">
+                        شناسه کاربری
+                    </span>
+
                     <strong id="accountId">-</strong>
+
                 </div>
 
+
                 <div>
-                    <span>نوع حساب</span>
+
+                    <span data-i18n="account.role">
+                        نوع حساب
+                    </span>
+
                     <strong id="accountRole">User</strong>
+
                 </div>
 
             </div>
 
-            <a href="profile.html" class="btn-secondary full-width">
-                مدیریت حساب
-            </a>
 
-            <button class="logout-button" id="logoutButton">
-                خروج از حساب
-            </button>
+            <a
+                href="profile.html"
+                class="btn-secondary full-width"
+                data-i18n="account.manage"
+            >مدیریت حساب</a>
+
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+                type="button"
+                data-i18n="logout"
+            >خروج از حساب</button>
 
         </div>
 
@@ -593,7 +975,9 @@
 
 
 
-<!-- FOOTER -->
+<!-- =====================================
+     FOOTER
+===================================== -->
 
 <footer class="footer">
 
@@ -601,7 +985,12 @@
 
         <div>
 
-            <a class="brand" href="#home" data-page-link="home">
+            <a
+                class="brand"
+                href="#home"
+                data-page-link="home"
+                aria-label="Magic Store"
+            >
 
                 <span class="brand-icon">M</span>
 
@@ -611,25 +1000,39 @@
 
             </a>
 
-            <p>
+
+            <p data-i18n="footer.description">
                 دنیای دیجیتال خود را کشف کن.
             </p>
 
         </div>
 
 
-        <div class="footer-links">
+        <nav
+            class="footer-links"
+            aria-label="Footer navigation"
+            data-i18n-aria="accessibility.footerNavigation"
+        >
 
-            <a href="about.html">درباره ما</a>
-            <a href="contact.html">تماس</a>
-            <a href="privacy.html">حریم خصوصی</a>
+            <a href="about.html" data-i18n="footer.about">
+                درباره ما
+            </a>
 
-        </div>
+            <a href="contact.html" data-i18n="footer.contact">
+                تماس با ما
+            </a>
+
+            <a href="privacy.html" data-i18n="footer.privacy">
+                حریم خصوصی
+            </a>
+
+        </nav>
 
 
-        <span class="copyright">
-            © 2026 Magic Store
-        </span>
+        <span
+            class="copyright"
+            data-i18n="footer.copyright"
+        >© 2026 Magic Store</span>
 
     </div>
 
@@ -637,35 +1040,85 @@
 
 
 
-<!-- MOBILE BOTTOM NAV -->
+<!-- =====================================
+     MOBILE BOTTOM NAV
+===================================== -->
 
-<nav class="mobile-bottom-nav">
+<nav
+    class="mobile-bottom-nav"
+    aria-label="Bottom navigation"
+    data-i18n-aria="accessibility.bottomNavigation"
+>
 
-    <a href="#home" data-page-link="home" class="active">
+    <a
+        href="#home"
+        data-page-link="home"
+        class="active"
+        aria-current="page"
+    >
 
-        <span>⌂</span>
-        <small>خانه</small>
+        <span class="bottom-icon">
+
+            <span
+                class="lottie-icon"
+                data-animation="assets/icons/home.json"
+                aria-hidden="true"
+            ></span>
+
+        </span>
+
+        <small data-i18n="nav.home">خانه</small>
 
     </a>
+
 
     <a href="#apps" data-page-link="apps">
 
-        <span>▦</span>
-        <small>اپلیکیشن‌ها</small>
+        <span class="bottom-icon">
+
+            <span
+                class="lottie-icon"
+                data-animation="assets/icons/category.json"
+                aria-hidden="true"
+            ></span>
+
+        </span>
+
+        <small data-i18n="nav.apps">محصولات</small>
 
     </a>
+
 
     <a href="#movies" data-page-link="movies">
 
-        <span>▶</span>
-        <small>فیلم‌ها</small>
+        <span class="bottom-icon">
+
+            <span
+                class="lottie-icon"
+                data-animation="assets/icons/tool.json"
+                aria-hidden="true"
+            ></span>
+
+        </span>
+
+        <small data-i18n="nav.movies">ابزارها</small>
 
     </a>
 
+
     <a href="#account" data-page-link="account">
 
-        <span>♙</span>
-        <small>اکانت</small>
+        <span class="bottom-icon">
+
+            <span
+                class="lottie-icon"
+                data-animation="assets/icons/user.json"
+                aria-hidden="true"
+            ></span>
+
+        </span>
+
+        <small data-i18n="nav.account">حساب</small>
 
     </a>
 
@@ -673,10 +1126,27 @@
 
 
 
-<div class="toast" id="toast"></div>
+<!-- =====================================
+     TOAST
+===================================== -->
 
+<div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+></div>
+
+
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 
 <script src="js/api.js"></script>
+<script src="js/settings.js"></script>
 <script src="js/main.js"></script>
 
 </body>
