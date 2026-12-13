@@ -1,35 +1,22 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="light"><head>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Application | Magic Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#f5f6fa">
-<meta name="application-name" content="Magic Store">
+    <title>Application | Magic Store</title>
 
-<link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/app.css">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<body class="app-page">
 
-<script>
-    (function () {
-        var lang = localStorage.getItem("magic-language") || "en";
-        var theme = localStorage.getItem("magic-theme") || "light";
-
-        document.documentElement.lang = lang;
-        document.documentElement.dir =
-            lang === "fa" || lang === "ar" ? "rtl" : "ltr";
-
-        document.documentElement.setAttribute("data-theme", theme);
-    })();
-</script>
-
-</head><body class="app-page"><main class="app-container">
+<main class="app-container">
 
     <!-- HEADER -->
-
     <header class="app-header">
 
         <a href="index.html" class="app-logo">
@@ -39,45 +26,33 @@
 
         <div class="app-header-actions">
 
-            <a href="index.html" class="app-back" data-app="back">
-                Back to Store
-            </a>
-
             <div class="app-settings">
 
                 <button id="appLanguageToggle"
-                    class="app-icon-button"
-                    type="button"
-                    aria-label="Change language">
+                        class="app-icon-button"
+                        type="button">
 
                     <svg viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="9"></circle>
-                        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"></path>
+                        <path d="M3 12h18M12 3a15 15 0 0 1 0 18"></path>
                     </svg>
 
                 </button>
 
                 <div id="appLanguageMenu" class="app-language-menu">
-
-                    <button type="button" data-lang="en">English</button>
-                    <button type="button" data-lang="fa">فارسی</button>
-                    <button type="button" data-lang="ar">العربية</button>
-                    <button type="button" data-lang="de">Deutsch</button>
-
+                    <button data-lang="en">English</button>
+                    <button data-lang="fa">فارسی</button>
+                    <button data-lang="ar">العربية</button>
+                    <button data-lang="de">Deutsch</button>
                 </div>
 
             </div>
 
-            <button id="appThemeToggle"
-                class="app-icon-button"
-                type="button"
-                aria-label="Toggle theme">
-
+            <a href="index.html" class="app-icon-button app-back-button">
                 <svg viewBox="0 0 24 24">
-                    <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12z"></path>
+                    <path d="M15 18L9 12L15 6"></path>
                 </svg>
-
-            </button>
+            </a>
 
         </div>
 
@@ -85,72 +60,63 @@
 
 
     <!-- MAIN -->
-
     <div class="app-main">
 
-        <!-- LOADING -->
-
         <div class="app-loading" id="loading">
-
             <div class="app-spinner"></div>
-
-            <p data-app="loading">
-                Loading application information...
-            </p>
-
+            <p data-app="loading">Loading application information...</p>
         </div>
 
-
-        <!-- ERROR -->
 
         <div class="app-error" id="error">
 
             <div class="app-error-icon">!</div>
 
-            <h2 data-app="notFound">
-                Application Not Found
-            </h2>
+            <h2 data-app="notFound">Application Not Found</h2>
 
-            <p id="errorMessage">
-                Unable to load application information.
-            </p>
+            <p id="errorMessage"></p>
 
-            <button class="app-retry"
-                id="retryButton"
-                type="button"
-                data-app="retry">
-
+            <button id="retryButton" class="app-retry" data-app="retry">
                 Try Again
-
             </button>
 
         </div>
 
 
-        <!-- APPLICATION -->
-
         <div class="app-content" id="appContent">
 
+
+            <!-- APP CARD -->
             <div class="app-card">
 
                 <div class="app-top">
 
-                    <img id="appIcon"
-                        class="app-icon"
-                        src=""
-                        alt="Application Icon">
+                    <div class="app-icon-wrapper">
+
+                        <img id="appIcon"
+                             class="app-icon"
+                             src=""
+                             alt="Application Icon">
+
+                    </div>
+
 
                     <div class="app-heading">
 
-                        <h1 class="app-title" id="appName"></h1>
+                        <!-- NAME + CATEGORY -->
+                        <div class="app-title-row">
+
+                            <h1 class="app-title" id="appName"></h1>
+
+                            <span class="app-category" id="category">
+                                Application
+                            </span>
+
+                        </div>
 
                         <div class="app-developer" id="developer">
                             Developer: Unknown
                         </div>
-
-                        <span class="app-category" id="category">
-                            Application
-                        </span>
 
                     </div>
 
@@ -158,52 +124,80 @@
 
 
                 <!-- STATS -->
-
                 <div class="app-stats">
 
                     <div class="app-stat">
 
-                        <div class="app-stat-label" data-app="size">
-                            Application Size
+                        <div class="app-stat-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"></path>
+                            </svg>
                         </div>
 
-                        <div class="app-stat-value" id="appSize">-</div>
+                        <div class="app-stat-info">
+                            <div class="app-stat-label" data-app="size">
+                                Application Size
+                            </div>
+                            <div class="app-stat-value" id="appSize">-</div>
+                        </div>
 
                     </div>
 
+
                     <div class="app-stat">
 
-                        <div class="app-stat-label" data-app="version">
-                            Version
+                        <div class="app-stat-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                                <path d="M9 8h6M9 12h6M9 16h3"></path>
+                            </svg>
                         </div>
 
-                        <div class="app-stat-value" id="appVersion">-</div>
+                        <div class="app-stat-info">
+                            <div class="app-stat-label" data-app="version">
+                                Version
+                            </div>
+                            <div class="app-stat-value" id="appVersion">-</div>
+                        </div>
 
                     </div>
 
+
                     <div class="app-stat">
 
-                        <div class="app-stat-label" data-app="downloads">
-                            Downloads
+                        <div class="app-stat-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3v12m-5-5 5 5 5-5"></path>
+                                <path d="M5 19h14"></path>
+                            </svg>
                         </div>
 
-                        <div class="app-stat-value" id="appDownloads">-</div>
+                        <div class="app-stat-info">
+                            <div class="app-stat-label" data-app="downloads">
+                                Downloads
+                            </div>
+                            <div class="app-stat-value" id="appDownloads">-</div>
+                        </div>
 
                     </div>
 
                 </div>
 
 
-                <!-- DOWNLOAD -->
-
+                <!-- DOWNLOAD BUTTON -->
                 <a href="#"
-                    class="app-download"
-                    id="downloadButton"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-app="download">
+                   class="app-download"
+                   id="downloadButton"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-app="download">
 
-                    Download Application
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3v12m-5-5 5 5 5-5"></path>
+                        <path d="M5 19h14"></path>
+                    </svg>
+
+                    <span>Download Application</span>
 
                 </a>
 
@@ -211,12 +205,22 @@
 
 
             <!-- DESCRIPTION -->
-
             <section class="app-section">
 
-                <h2 class="app-section-title" data-app="about">
-                    About Application
-                </h2>
+                <div class="app-section-heading">
+
+                    <div class="app-section-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 4h14v16H5z"></path>
+                            <path d="M8 9h8M8 13h8M8 17h5"></path>
+                        </svg>
+                    </div>
+
+                    <h2 class="app-section-title" data-app="about">
+                        About Application
+                    </h2>
+
+                </div>
 
                 <p class="app-description" id="appDescription"></p>
 
@@ -224,12 +228,23 @@
 
 
             <!-- INFORMATION -->
-
             <section class="app-section">
 
-                <h2 class="app-section-title" data-app="information">
-                    Application Information
-                </h2>
+                <div class="app-section-heading">
+
+                    <div class="app-section-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 11v5"></path>
+                            <path d="M12 7h.01"></path>
+                        </svg>
+                    </div>
+
+                    <h2 class="app-section-title" data-app="information">
+                        Application Information
+                    </h2>
+
+                </div>
 
                 <p class="app-description" id="appInfo"></p>
 
@@ -241,7 +256,6 @@
 
 
     <!-- FOOTER -->
-
     <footer class="app-footer">
 
         <span>© 2026 Magic Store</span>
@@ -253,7 +267,6 @@
     </footer>
 
 </main>
-
 
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
