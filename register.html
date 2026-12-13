@@ -1,36 +1,42 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="light"><head>
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Magic Store Sign Up | Create Your Account</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="description" content="Create your Magic Store account and join our platform to discover Android apps, mobile games and digital tools.">
+    <title>Magic Store Sign Up | Create Your Account</title>
 
-<meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="description" content="Create your Magic Store account and join our platform to discover Android apps, mobile games and digital tools.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f5f6fa">
+    <meta name="application-name" content="Magic Store">
 
-<meta name="theme-color" content="#f5f6fa">
-<meta name="application-name" content="Magic Store">
+    <link rel="canonical" href="https://magic--store.pages.dev/register.html">
 
-<link rel="canonical" href="https://magic--store.pages.dev/register.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Magic Store">
+    <meta property="og:title" content="Magic Store Sign Up | Create Your Account">
+    <meta property="og:description" content="Create your Magic Store account and discover Android apps, mobile games and digital tools.">
+    <meta property="og:url" content="https://magic--store.pages.dev/register.html">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Magic Store">
-<meta property="og:title" content="Magic Store Sign Up | Create Your Account">
-<meta property="og:description" content="Create your Magic Store account and discover Android apps, mobile games and digital tools.">
-<meta property="og:url" content="https://magic--store.pages.dev/register.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Magic Store Sign Up">
+    <meta name="twitter:description" content="Create your Magic Store account.">
 
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Magic Store Sign Up">
-<meta name="twitter:description" content="Create your Magic Store account.">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/register.css">
 
-<link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/register.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<body class="register-page">
 
-</head><body class="register-page"><main class="register-container">
+<main class="register-container">
 
+    <!-- Header -->
     <header class="register-header">
 
         <a href="index.html" class="register-logo">
@@ -40,7 +46,13 @@
 
         <div class="register-header-actions">
 
-            <button id="registerLanguageToggle" class="register-icon-button" type="button" aria-label="Change language">
+            <!-- Language -->
+            <button
+                id="registerLanguageToggle"
+                class="register-icon-button"
+                type="button"
+                aria-label="Change language"
+            >
                 <svg viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="9"></circle>
                     <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"></path>
@@ -48,22 +60,32 @@
             </button>
 
             <div id="registerLanguageMenu" class="register-language-menu">
+
                 <button type="button" data-lang="en">English</button>
                 <button type="button" data-lang="fa">فارسی</button>
                 <button type="button" data-lang="ar">العربية</button>
                 <button type="button" data-lang="de">Deutsch</button>
+
             </div>
 
-            <button id="registerThemeToggle" class="register-icon-button" type="button" aria-label="Toggle theme">
+            <!-- Back Home -->
+            <a
+                href="index.html"
+                class="register-icon-button back-home-button"
+                aria-label="Back to home"
+            >
                 <svg viewBox="0 0 24 24">
-                    <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12z"></path>
+                    <path d="M19 12H5"></path>
+                    <path d="m12 19-7-7 7-7"></path>
                 </svg>
-            </button>
+            </a>
 
         </div>
 
     </header>
 
+
+    <!-- Content -->
     <section class="register-content">
 
         <div class="register-card">
@@ -71,15 +93,25 @@
             <div class="register-brand-icon">M</div>
 
             <div class="register-heading">
+
                 <h1 data-reg="welcome">Create Account</h1>
-                <p data-reg="subtitle">Join Magic Store and discover more.</p>
+
+                <p data-reg="subtitle">
+                    Join Magic Store and discover more.
+                </p>
+
             </div>
 
+
+            <!-- Register Form -->
             <form id="registerForm">
 
+                <!-- Full Name -->
                 <div class="register-form-group">
 
-                    <label for="fullName" data-reg="nameLabel">Full Name</label>
+                    <label for="fullName" data-reg="nameLabel">
+                        Full Name
+                    </label>
 
                     <div class="register-input-wrapper">
 
@@ -101,9 +133,13 @@
 
                 </div>
 
+
+                <!-- Email -->
                 <div class="register-form-group">
 
-                    <label for="registerEmail" data-reg="emailLabel">Email Address</label>
+                    <label for="registerEmail" data-reg="emailLabel">
+                        Email Address
+                    </label>
 
                     <div class="register-input-wrapper">
 
@@ -124,9 +160,13 @@
 
                 </div>
 
+
+                <!-- Password -->
                 <div class="register-form-group">
 
-                    <label for="registerPassword" data-reg="passwordLabel">Password</label>
+                    <label for="registerPassword" data-reg="passwordLabel">
+                        Password
+                    </label>
 
                     <div class="register-input-wrapper">
 
@@ -144,7 +184,12 @@
                             required
                         >
 
-                        <button type="button" class="register-password-toggle" data-target="registerPassword" aria-label="Show password">
+                        <button
+                            type="button"
+                            class="register-password-toggle"
+                            data-target="registerPassword"
+                            aria-label="Show password"
+                        >
                             <svg viewBox="0 0 24 24">
                                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
                                 <circle cx="12" cy="12" r="3"></circle>
@@ -154,17 +199,26 @@
                     </div>
 
                     <div class="password-strength">
+
                         <div class="strength-track">
                             <span id="strengthBar"></span>
                         </div>
-                        <span id="strengthText" data-reg="strength">Password strength</span>
+
+                        <span id="strengthText" data-reg="strength">
+                            Password strength
+                        </span>
+
                     </div>
 
                 </div>
 
+
+                <!-- Confirm Password -->
                 <div class="register-form-group">
 
-                    <label for="confirmPassword" data-reg="confirmLabel">Confirm Password</label>
+                    <label for="confirmPassword" data-reg="confirmLabel">
+                        Confirm Password
+                    </label>
 
                     <div class="register-input-wrapper">
 
@@ -181,7 +235,12 @@
                             required
                         >
 
-                        <button type="button" class="register-password-toggle" data-target="confirmPassword" aria-label="Show password">
+                        <button
+                            type="button"
+                            class="register-password-toggle"
+                            data-target="confirmPassword"
+                            aria-label="Show password"
+                        >
                             <svg viewBox="0 0 24 24">
                                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
                                 <circle cx="12" cy="12" r="3"></circle>
@@ -192,49 +251,87 @@
 
                 </div>
 
+
+                <!-- Terms -->
                 <label class="register-terms">
+
                     <input type="checkbox" id="acceptTerms" required>
+
                     <span class="terms-checkbox"></span>
+
                     <span>
                         <span data-reg="termsText">I agree to the</span>
-                        <a href="privacy.html" data-reg="termsLink">Terms & Privacy Policy</a>
+
+                        <a href="privacy.html" data-reg="termsLink">
+                            Terms & Privacy Policy
+                        </a>
                     </span>
+
                 </label>
 
+
+                <!-- Submit -->
                 <button type="submit" class="register-submit">
+
                     <span data-reg="create">Create Account</span>
+
                     <svg viewBox="0 0 24 24">
                         <path d="M5 12h14M13 6l6 6-6 6"></path>
                     </svg>
+
                 </button>
 
                 <div id="registerMessage" class="register-message"></div>
 
             </form>
 
+
+            <!-- Divider -->
             <div class="register-divider">
                 <span data-reg="or">OR</span>
             </div>
 
+
+            <!-- Login Link -->
             <p class="register-login-text">
-                <span data-reg="haveAccount">Already have an account?</span>
-                <a href="login.html" data-reg="signIn">Sign In</a>
+
+                <span data-reg="haveAccount">
+                    Already have an account?
+                </span>
+
+                <a href="login.html" data-reg="signIn">
+                    Sign In
+                </a>
+
             </p>
 
         </div>
 
+
         <div class="register-bottom-text">
-            <a href="index.html" data-reg="backHome">← Back to Home</a>
+
+            <a href="index.html" data-reg="backHome">
+                ← Back to Home
+            </a>
+
         </div>
 
     </section>
 
+
+    <!-- Footer -->
     <footer class="register-footer">
+
         <span>© 2026 Magic Store</span>
-        <span data-reg="footer">Your digital world starts here.</span>
+
+        <span data-reg="footer">
+            Your digital world starts here.
+        </span>
+
     </footer>
 
 </main>
+
 
 <script src="js/api.js"></script>
 <script src="js/auth.js"></script>
